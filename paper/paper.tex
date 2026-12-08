@@ -1,0 +1,513 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.45cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!70!black]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\kcb}{\kappa_{\mathrm{BE}}^{\mathrm{cb}}}
+\newcommand{\kcl}{\kappa_{\mathrm{BE}}^{\mathrm{cl}}}
+\newcommand{\kzeno}{\kappa_{\mathrm{Zeno}}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Rbb}{\mathbb{R}}
+\newcommand{\Cbb}{\mathbb{C}}
+\newcommand{\Hbb}{\mathbb{H}}
+\newcommand{\Qbb}{\mathbb{Q}}
+\newcommand{\Zbb}{\mathbb{Z}}
+
+\title{\textbf{Quaternionic Reduction, Chiral Curvature Rectification, the H\"ormander Escape Trichotomy, and the Coherent Quantum Zeno Curvature Deficit for Driven Lindblad Semigroups}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Adding a non-commuting coherent Hamiltonian drift $\delta_H(X)=i[H,X]$ to a dissipative Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) generator $\Lcal_0$ breaks detailed balance and alters complete Bakry--\'Emery Ricci curvature $\kcb(\Lcal)$ in ways inaccessible to purely dissipative Davies frameworks~\cite{ErikssonC18,ErikssonC24,ErikssonC25}. We develop an exact algebraic theory of $\kcb(\delta_H+\Lcal_0)$ for finite-dimensional driven Lindblad semigroups without detailed balance, establishing five main theorems:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Universal Coherent Lie-Derivative Identity and Four-Regime H\"ormander Escape Trichotomy (Theorem~\ref{thm:hormander}):} For every finite-dimensional GKSL generator $\Lcal=\delta_H+\Lcal_0$, the carr\'e du champ is strictly drift-invariant ($\Gamma_\Lcal=\Gamma_{\Lcal_0}$), while $\Gamma_2^{\mathrm{coh}}(X,X):=\Gamma_2^\Lcal(X,X)-\Gamma_2^{\Lcal_0}(X,X)=\tfrac{1}{2}(\Lcal_{\delta_H}\Gamma_{\Lcal_0})(X,X)=\tfrac{1}{2}\sum_\alpha\gamma_\alpha([L_\alpha,X]^*[i[H,L_\alpha],X]+\mathrm{h.c.})$, and $P_{\ker G_1}G_2^{\mathrm{coh}}P_{\ker G_1}=0$ identically. The complete gradient estimate $\Gamma(P_t X)\le e^{-2\kappa t}P_t(\Gamma(X))$ holds unconditionally without detailed balance (implying $\mathrm{Re}\,\lambda\ge\kappa$ for unital tracial generators). Exact all-order immunity holds iff $\Lcal_{\delta_H}\Gamma_{\Lcal_0}=0$, and the large-drive curvature response obeys a sharp four-regime H\"ormander trichotomy: Regime~0 (all-order immunity), Regime~I (internal rotation, linear $-c_1|h|$ collapse), Regime~II (second-order hypoelliptic escape into $\Scal_2$, quadratic $-c_2 h^2$ collapse with an exact conical $-|h|$ cusp), and Regime~III (uncontrolled escape beyond $\Scal_2$, instantaneous $\kcb=-\infty$ collapse for all $h\neq 0$).
+\item \textbf{Exact Quaternionic $\mathrm{Herm}_3(\Hbb)$ Reduction and Universal AM--GM Chiral Curvature Rectification Bound $\le 2$ (Theorem~\ref{thm:pauli_chiral}):} Every $6$-parameter driven Pauli generator $\Lcal_{\vec{\gamma},\vec{h}}$ commutes with the Kramers involution $K=(i\sigma_y)\circ\mathrm{conj}$, reducing its $6\times 6$ Choi pencil to $\mathrm{Herm}_3(\Hbb)$ with $\det_\Cbb(G_2-\kappa G_1)=[\det_{\mathrm{Moore}}(G_2-\kappa G_1)]^2$, exact quaternionic orthogonality $G_2^{\mathrm{coh}}[p,q]\perp_\Hbb(G_2^{(0)}[p,q]-\kappa G_1[p,q])$, universal norm isotropy $|G_2^{\mathrm{coh}}[p,q]|^2=4\sum_{\mathrm{cyc}}h_x^2(\gamma_y-\gamma_z)^2$, and exact time-reversal helicity splitting $\det_{\mathrm{Moore}}(+\vec{h})-\det_{\mathrm{Moore}}(-\vec{h})=-128(\gamma_x-\gamma_y)(\gamma_y-\gamma_z)(\gamma_z-\gamma_x)h_x h_y h_z$. Reversing $H\mapsto -H$ breaks $\kcb$ symmetry iff $h_x h_y h_z(\gamma_x-\gamma_y)(\gamma_y-\gamma_z)(\gamma_z-\gamma_x)\neq 0$. The asymptotic slope cubic $u^3-(\tilde{a}+\tilde{b}+\tilde{c})u\pm 2s\sqrt{\tilde{a}\tilde{b}\tilde{c}}=0$ proves the sharp universal AM--GM chiral rectification bound $\tfrac{1}{2}\le\lim_{t\to\infty}|\kcb(-t\vec{h})|/|\kcb(+t\vec{h})|\le 2$, saturated uniquely on the magic ray $\tilde{a}=\tilde{b}=\tilde{c}$ (realized rationally at $\vec{\gamma}=(9,4,1)$, $\mathbf{n}=(\tfrac{2}{3},\tfrac{3}{8},\tfrac{6}{5})$, exhibiting a finite-$t$ \emph{Chiral Diode Sign-Flip} at $t=12$ with $\kcb(+12\mathbf{n})>0>\kcb(-12\mathbf{n})$). At $\gamma_z=0$, we obtain the exact $5$-parameter hypoelliptic quadratic law and conical cusp.
+\item \textbf{Exact Optimal Dephasing Window and Sharp $|h_\perp|=1$ Phase Transition on $K_2(\gamma)$ (Theorem~\ref{thm:k2_window}):} For $K_2(\gamma)+i[\vec{h}\cdot\vec{\sigma},\cdot]$, the $\kappa=0$ stability boundary is $h_{\perp,c}^2(\gamma)=\tfrac{(2\gamma+1)^3}{4(\gamma-1)^2(2\gamma+3)}$ with an $SU(2)$ immunity pole at $\gamma=1$ and strict excess $h_{\perp,c}^2(\gamma)>1$ for all $\gamma>1$. Positive curvature persists on an unbounded window $(\gamma_-,\infty)$ iff $|h_\perp|\le 1$, collapses to a bounded optimal window $(\gamma_-,\gamma_+)$ for $|h_\perp|>1$, and exhibits a discontinuous Zeno limit $\lim_{\gamma\to\infty}\kcb=1-h_\perp^2<\kcl(K_2)=1$.
+\item \textbf{Universal Coherent Quantum Zeno Curvature Deficit Master Equation, Spectator-Dephasing Shielding, and Non-Edge Dichotomy (Theorem~\ref{thm:zeno_master}):} For any directed finite-state Davies generator $\Lcal_R$ with arbitrary Hermitian drive $H$ and local dephasing $\gamma\sum_i c_i\Dcal_{E_{ii}}$, exact Sherman--Morrison elimination of $\Ocal_{\mathrm{fast}}$ yields the $O(N^2)$ Zeno Master Equation $A_{\mathrm{Zeno}}=G_2^{\mathrm{cl+coh,jump}}|_{\Mcal}-\sum_a C_a^*(M_{\mathrm{deph}}^{(a)})^{-1}C_a$ on $\Mcal=\Dcal\cup\Ocal_{\mathrm{slow}}^{\ker}$, with closed-form uniform-dephasing penalty $\mathrm{Pen}_{\mathrm{deph}}(g)=\tfrac{1}{12}\sum_a\big[\sum_{w\neq a}|H_{aw}(g^{(w)}_a-g^{(w)}_w)|^2+\tfrac{3N+2}{N+2}\big|\sum_{w\neq a}H_{aw}(g^{(w)}_a-g^{(w)}_w)\big|^2\big]$. Consequences include the single-edge law $c_N=\tfrac{N+1}{3(N+2)}\in[\tfrac{1}{4},\tfrac{1}{3})$, \emph{Spectator-Dephasing Shielding} $c_3(s)=\tfrac{(s+1)^2}{(2s+1)(2s+3)}$ on $K_3$, the all-to-all law $\kzeno(K_N,h(J_N-I_N))=\tfrac{N+2}{2N}-\tfrac{N^3}{2(N+2)}h^2$ ($h_c=\tfrac{N+2}{N^2}$), and an exact \emph{Non-Edge Zeno Dichotomy}: any coupling $H_{ab}\neq 0$ across a distance-$\ge 3$ non-edge ($r_{ba}=(R^2)_{ba}=0$) triggers an instantaneous zero-threshold catastrophe $\kzeno=-\infty$, whereas a distance-$2$ non-edge ($r_{ba}=0,(R^2)_{ba}>0$) is shielded up to a sharp finite Hard Zeno Wall $h_{\mathrm{wall}}>0$ (exact $h_{\mathrm{wall}}^2=\tfrac{15}{32}$ on $P_3+hH_{02}$), above which $\kzeno$ jumps discontinuously to $-\infty$.
+\item \textbf{48-Vertex $W(F_4)$ RG Bridge Coherent Zeno Thresholds and Non-Edge Dichotomy (Theorem~\ref{thm:wf4_zeno}):} On $G_{\mathrm{RG}}(F_4;\alpha,\beta;\gamma)$, inter-shell tunneling $h_{\mathrm{RG}}A_{\mathrm{RG}}$ carries exact Zeno penalty weight $\mathrm{pen}_y=\tfrac{463}{50}h_{\mathrm{RG}}^2$, yielding exact rational bare and $2$-hop-Schur $W(B_3)$-trivial thresholds at isotropic $(1,1)$ and tricritical $(12,\tfrac{25}{3})$ with strict short-root dominance $h_{\mathrm{RG,crit}}^2(S)<h_{\mathrm{RG,crit}}^2(L)$. Across non-edges, all $336$ distance-$3$ pairs ($24$ $LL_{180}$, $24$ $SS_{180}$, $288$ $SL_{135}/LS_{135}$) suffer zero-threshold $\kzeno=-\infty$ catastrophe, while the $144$ distance-$2$ $90^\circ$ short-root pairs ($A_{SS90}$) exhibit a finite hard Zeno wall bounded above by $h_{90}^2\le\tfrac{75}{98}(1+\alpha\beta)$.
+\end{enumerate}
+All algebraic identities and certificates are dual-verified by $28$ standalone zero-Mathlib Lean~4.36.0 theorems (\texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero custom axioms) and an AST-audited zero-float exact $\Qbb(i)$ Python suite ($6/6$ suites).
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Quantum Bakry--\'Emery Ricci curvature~\cite{BakryEmery1985,LiJungeLaRacuente2020,WirthZhang2021,WirthZhang2023,BrannanGaoJunge2022} provides an operator-algebraic route to dimension-free complete gradient estimates, spectral gaps, and complete modified logarithmic Sobolev inequalities (CLSI) for quantum Markov semigroups $P_t=e^{t\Lcal}$. In our preceding sequence of works~\cite{ErikssonC18,ErikssonC23,ErikssonC24,ErikssonC25}, we established exact Bochner--Sherman--Morrison (BSM) master equations for purely dissipative Davies generators $\Lcal_R$ and their dephasing-augmented extensions $\Lcal_{R,D}$, proving in particular the \emph{Quantum-to-Classical Zeno Curvature Interpolation Law}~\cite[Theorem~3.1]{ErikssonC25}: in the absence of non-commuting coherent drift, driving local pure dephasing $\gamma\to\infty$ suppresses all quantum coherence penalties at rate $O(\gamma^{-2})$ and recovers the exact classical Bakry--\'Emery curvature $\kcl(R)$ of the underlying Markov chain.
+
+Physical open quantum systems, however, are almost never purely dissipative: driven qubits, Floquet--Lindblad arrays, Peierls-flux tight-binding rings, and lattice gauge-field renormalization-group (RG) kernels generically evolve under a full Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) generator~\cite{GKS1976,Lindblad1976}
+\begin{equation}\label{eq:gksl}
+\Lcal(X) = \delta_H(X) + \Lcal_0(X) := i[H,X] + \sum_{\alpha} \gamma_\alpha \Big(L_\alpha^* X L_\alpha - \tfrac{1}{2}\{L_\alpha^* L_\alpha, X\}\Big),
+\end{equation}
+where $H=H^*\in M_N(\Cbb)$ does \emph{not} commute with the dissipator $\Lcal_0$. Addressing non-commuting coherent drift $[H,\cdot]$ was explicitly posed as Open Problem~3 of~\cite{ErikssonC25}. Unlike classical reversible diffusions or KMS-symmetric Davies generators, $\delta_H$ breaks detailed balance, introduces genuinely complex Hermitian blocks into the Choi pencil $(G_1,G_2)$, and couples population dynamics directly to fast-decaying off-diagonal coherences.
+
+Four foundational questions govern the curvature of driven Lindblad semigroups:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \emph{Coherent Mechanism and H\"ormander Geometry:} How does $\delta_H$ enter the iterated carr\'e du champ $\Gamma_2$, which functional inequalities survive without detailed balance, and how does the commutator hierarchy between $H$ and the jump operators $\{L_\alpha\}$ control the large-drive asymptotics of $\kcb(\delta_{hH}+\Lcal_0)$?
+\item \emph{Time-Reversal Symmetry Breaking (Chirality):} Can flipping the sign of the coherent drive $H\mapsto -H$ strictly alter the Bakry--\'Emery curvature $\kcb$? If so, is the chiral rectification ratio $|\kcb(-tH)|/|\kcb(+tH)|$ unbounded or constrained by a universal algebraic ceiling?
+\item \emph{Optimal Dephasing vs.\ Coherent Zeno Deficit:} Under the Quantum Zeno effect~\cite{MisraSudarshan1977,FacchiPascazio2008}, strong local dephasing $\gamma\to\infty$ freezes coherent population transport, naively suggesting that $\lim_{\gamma\to\infty}\kcb(\delta_H+\Lcal_R+\gamma\Lcal_{\mathrm{deph}})$ should again equal $\kcl(R)$. Does the Zeno limit indeed erase coherent curvature loss, or does a finite non-vanishing \emph{Coherent Quantum Zeno Curvature Deficit} survive even as $\gamma\to\infty$?
+\item \emph{Multi-Level Interference, Non-Edges, and $W(F_4)$ RG-Bridge Stability:} For $N\ge 3$, how do spectator levels and graph non-edges interact with coherent tunneling in the Zeno limit, and what exact coherent tunneling thresholds preserve positive curvature on the $48$-vertex $W(F_4)$ RG bridge~\cite{ErikssonC23,ErikssonC25}?
+\end{enumerate}
+
+We resolve all four questions with exact closed-form laws and machine-checked algebraic proofs. Every naive intuition turns out to be refined or overturned by exact algebraic structure: (i) reversing $H\mapsto -H$ \emph{does} break curvature symmetry on driven Pauli semigroups, creating a \emph{Chiral Curvature Diode} whose forward drive keeps $\kcb>0$ while the reversed drive collapses $\kcb<0$, yet an exact quaternionic Moore-determinant reduction and AM--GM inequality cap the asymptotic rectification ratio universally at $2$; (ii) strong dephasing does \emph{not} erase coherent curvature loss---the off-diagonal dephasing block scales as $\Theta(\gamma^2)$ while its coherent coupling to populations scales as $\Theta(\gamma)$, leaving an $O(1)$ Schur-complement deficit $\sum_a C_a^*(M_{\mathrm{deph}}^{(a)})^{-1}C_a$ that makes $\kzeno$ strictly smaller than $\kcl(R)$; (iii) because $M_{\mathrm{deph}}^{(a)}$ couples all $N-1$ off-diagonal channels, increasing dephasing on an \emph{uncoupled spectator vertex} strictly \emph{improves} curvature (\emph{Spectator-Dephasing Shielding}); and (iv) coherent tunneling across dissipative non-edges obeys a sharp graph-distance dichotomy between zero-threshold instantaneous collapse ($d_{\mathrm{graph}}\ge 3$) and a finite Hard Zeno Wall ($d_{\mathrm{graph}}=2$). Table~\ref{tab:summary} summarizes the five main theorems.
+
+\begin{table}[t]
+\centering
+\caption{Summary of the five exact theorems for driven Lindblad semigroups established in this paper and their dual machine-checked (Lean~4.36.0) and zero-float ($\Qbb(i)$ Python) verification coverage.}
+\label{tab:summary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Theorem} & \textbf{Physical / Algebraic Phenomenon} & \textbf{Exact Closed-Form Law} & \textbf{Verification} \\
+\midrule
+Thm.~\ref{thm:hormander} & Lie-derivative $\Gamma_2^{\mathrm{coh}}$ \& H\"ormander trichotomy & $\Gamma_2^{\mathrm{coh}}=\tfrac{1}{2}\Lcal_{\delta_H}\Gamma_{\Lcal_0}$; 4 regimes ($0$, $-c_1|h|$, $-c_2h^2$, $-\infty$) & Suite~1; Thm.~3--8 \\
+Thm.~\ref{thm:pauli_chiral} & Quaternionic $\mathrm{Herm}_3(\Hbb)$ \& Chiral Rectification & $\det_\Cbb=\det_{\mathrm{Moore}}^2$; ratio $\in[\tfrac{1}{2},2]$; diode at $t=12$ & Suites~1--2; Thm.~1--15 \\
+Thm.~\ref{thm:k2_window} & $K_2(\gamma)$ Optimal Window \& $|h_\perp|=1$ transition & $h_{\perp,c}^2(\gamma)=\tfrac{(2\gamma+1)^3}{4(\gamma-1)^2(2\gamma+3)}$; $\kzeno=1-h_\perp^2$ & Suite~3; Thm.~16--19 \\
+Thm.~\ref{thm:zeno_master} & Coherent Zeno Deficit, Shielding \& Non-Edge Wall & $c_N=\tfrac{N+1}{3(N+2)}$, $c_3(s)=\tfrac{(s+1)^2}{(2s+1)(2s+3)}$, $h_{\mathrm{wall}}^2(P_3)=\tfrac{15}{32}$ & Suite~4; Thm.~20--26 \\
+Thm.~\ref{thm:wf4_zeno} & $48$-vertex $W(F_4)$ Coherent Zeno Thresholds & $\mathrm{pen}_y=\tfrac{463}{50}h_{\mathrm{RG}}^2$; $h_{\mathrm{crit}}^2(S)<h_{\mathrm{crit}}^2(L)$; $336$ dist-$3$ pairs & Suite~5; Thm.~27--28 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Preliminaries: Complete Bakry--\'Emery Curvature Without Detailed Balance}\label{sec:prelim}
+
+Let $\mathcal{A}=M_N(\Cbb)$ ($N\ge 2$) and let $\Lcal:\mathcal{A}\to\mathcal{A}$ be a Heisenberg-picture GKSL generator~\eqref{eq:gksl} with $\Lcal(I)=0$ and $\Lcal(X^*)=\Lcal(X)^*$. We do \emph{not} assume $\Lcal$ is self-adjoint with respect to any GNS or KMS inner product, nor do we assume detailed balance.
+
+\begin{definition}[Carr\'e du champ, $\Gamma_2$, and Complete $\mathrm{BE}(\kappa,\infty)$]\label{def:be_cb}
+For $X,Y\in\mathcal{A}$, the \emph{carr\'e du champ} and \emph{iterated carr\'e du champ} of $\Lcal$ are the sesquilinear forms
+\begin{align}
+\Gamma_\Lcal(X,Y) &:= \frac{1}{2}\Big(\Lcal(X^*Y) - \Lcal(X^*)Y - X^*\Lcal(Y)\Big), \label{eq:gamma}\\
+\Gamma_2^\Lcal(X,Y) &:= \frac{1}{2}\Big(\Lcal(\Gamma_\Lcal(X,Y)) - \Gamma_\Lcal(\Lcal X, Y) - \Gamma_\Lcal(X, \Lcal Y)\Big). \label{eq:gamma2}
+\end{align}
+For any ancilla dimension $d\ge 1$, let $\Lcal^{(d)}:=\mathrm{id}_{M_d(\Cbb)}\otimes\Lcal$ on $M_d(\Cbb)\otimes\mathcal{A}$. We say that $\Lcal$ satisfies the \emph{complete Bakry--\'Emery curvature condition} $\mathrm{BE}_{\mathrm{cb}}(\kappa,\infty)$ ($\kappa\in\Rbb$) if
+\begin{equation}\label{eq:becb}
+\Gamma_2^{\Lcal^{(d)}}(X,X) \ge \kappa\,\Gamma_{\Lcal^{(d)}}(X,X) \qquad \forall\,d\ge 1,\;\forall\,X\in M_d(\Cbb)\otimes\mathcal{A}
+\end{equation}
+in the Loewner positive-semidefinite order. The \emph{complete Bakry--\'Emery curvature} is $\kcb(\Lcal):=\sup\{\kappa\in\Rbb:\Lcal\text{ satisfies }\mathrm{BE}_{\mathrm{cb}}(\kappa,\infty)\}$ (with $\sup\emptyset=-\infty$).
+\end{definition}
+
+By Choi's theorem for completely positive sesquilinear maps~\cite{WirthZhang2021,ErikssonC18}, fixing any linear basis $\{E_\alpha\}_{\alpha=1}^m$ of a complementary subspace $\mathcal{A}_0$ to $\Cbb I$ ($m=N^2-1$, or the full $m=N^2$ matrix-unit basis $\{E_{ab}\}$ retaining $\Cbb I\subseteq\ker G_1\cap\ker G_2$), condition~\eqref{eq:becb} holds for all $d\ge 1$ if and only if the block-Hermitian \emph{Choi pencil} $(G_1,G_2)$ in $M_m(\Cbb)\otimes M_N(\Cbb)\cong M_{mN}(\Cbb)$ with $N\times N$ blocks
+\begin{equation}\label{eq:choi_blocks}
+(G_1)_{\alpha\beta} := \Gamma_\Lcal(E_\alpha,E_\beta), \qquad (G_2)_{\alpha\beta} := \Gamma_2^\Lcal(E_\alpha,E_\beta)
+\end{equation}
+satisfies the linear matrix inequality $G_2 - \kappa G_1 \succeq 0$. Always $G_1\succeq 0$, and $\kcb(\Lcal)>-\infty$ if and only if $G_2|_{\ker G_1}\succeq 0$ and $\ran(P_{\ker G_1} G_2 P_{\ran G_1})\subseteq\ran(G_2|_{\ker G_1})$. Throughout, $E_{ab}:=|e_a\rangle\langle e_b|$ denotes the standard matrix units in $M_N(\Cbb)$ and $\sigma_x,\sigma_y,\sigma_z$ the Pauli matrices in $M_2(\Cbb)$.
+
+\section{Coherent Lie-Derivative Identity and H\"ormander Escape Trichotomy}\label{sec:hormander}
+
+We first isolate the exact algebraic action of an arbitrary Hamiltonian drift $\delta_H(X)=i[H,X]$ on $(\Gamma_\Lcal,\Gamma_2^\Lcal)$ and establish its unconditional dynamical consequences and asymptotic taxonomy.
+
+\begin{theorem}[Coherent Lie-Derivative Identity, Unconditional Gradient Estimate, Immunity, and Four-Regime H\"ormander Escape Trichotomy]\label{thm:hormander}
+Let $\Lcal=\delta_H+\Lcal_0$ be any finite-dimensional GKSL generator~\eqref{eq:gksl} with $H=H^*$ and $\gamma_\alpha>0$, and define $\Scal_1:=\mathrm{span}_\Cbb\{L_\alpha-\tfrac{\Tr(L_\alpha)}{N}I\}$ and $\Scal_2:=\Scal_1+[\Scal_1,\Scal_1]$. Then:
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Carr\'e du champ invariance, Lie-derivative identity, and kernel vanishing:} For all $X,Y\in M_N(\Cbb)$,
+\begin{align}
+\Gamma_\Lcal(X,Y) &= \Gamma_{\Lcal_0}(X,Y) = \frac{1}{2}\sum_\alpha \gamma_\alpha [L_\alpha, X]^* [L_\alpha, Y], \label{eq:gam_inv}\\
+\Gamma_2^{\mathrm{coh}}(X,Y) &:= \Gamma_2^\Lcal(X,Y) - \Gamma_2^{\Lcal_0}(X,Y) = \frac{1}{2}\big(\Lcal_{\delta_H}\Gamma_{\Lcal_0}\big)(X,Y) \nonumber\\
+&:= \frac{1}{2}\Big(\delta_H(\Gamma_{\Lcal_0}(X,Y)) - \Gamma_{\Lcal_0}(\delta_H X, Y) - \Gamma_{\Lcal_0}(X, \delta_H Y)\Big) \nonumber\\
+&= \frac{1}{2}\sum_\alpha \gamma_\alpha\Big([L_\alpha,X]^*[i[H,L_\alpha],Y] + [i[H,L_\alpha],X]^*[L_\alpha,Y]\Big). \label{eq:lie_id}
+\end{align}
+In particular, $\Gamma_2^{\mathrm{coh}}$ is strictly linear in $H$, and its restriction to $\ker(G_1)$ vanishes identically: $P_{\ker G_1}G_2^{\mathrm{coh}}P_{\ker G_1}=0$.
+\item \textbf{Unconditional gradient estimate and tracial spectral gap without detailed balance:} If $\Lcal$ satisfies $\mathrm{BE}_{\mathrm{cb}}(\kappa,\infty)$ ($\kappa\in\Rbb$), then for all $d\ge 1$, $t\ge 0$, and $X\in M_d(\Cbb)\otimes M_N(\Cbb)$,
+\begin{equation}\label{eq:grad_est}
+\Gamma_{\Lcal^{(d)}}(P_t^{(d)} X, P_t^{(d)} X) \le e^{-2\kappa t}\, P_t^{(d)}\big(\Gamma_{\Lcal^{(d)}}(X,X)\big),
+\end{equation}
+where $P_t^{(d)}=\mathrm{id}_{M_d}\otimes e^{t\Lcal}$. If moreover $\Lcal$ is tracial ($\Tr\circ\Lcal=0$, e.g., when $L_\alpha=L_\alpha^*$ or $\sum_\alpha\gamma_\alpha[L_\alpha^*,L_\alpha]=0$), then $\kappa>0$ implies exponential Dirichlet-form decay $\mathcal{E}(P_t X)\le e^{-2\kappa t}\mathcal{E}(X)$ and the spectral gap bound $\mathrm{Re}\,\lambda\ge\kappa$ for every non-zero eigenvalue $\lambda$ of $-\Lcal$.
+\item \textbf{Exact all-order coherent immunity:} $\kcb(\delta_{hH}+\Lcal_0)=\kcb(\Lcal_0)$ holds for all $h\in\Rbb$ whenever $\Lcal_{\delta_H}\Gamma_{\Lcal_0}\equiv 0$, equivalently whenever $\Gamma_{\Lcal_0}(U_t X U_t^*, U_t Y U_t^*)=U_t\Gamma_{\Lcal_0}(X,Y)U_t^*$ for $U_t=e^{itH}$. This holds unconditionally for: (a) any Bohr-secular diagonal $H$ commuting with diagonal-jump Davies operators $L_\alpha$; and (b) the $SU(N)$-isotropic depolarizing generator $\Lcal_{I/N}(X)=\tfrac{\Tr X}{N}I-X$ under \emph{every} Hermitian $H\in M_N(\Cbb)$.
+\item \textbf{Four-Regime H\"ormander Escape Trichotomy:} Assume $\kcb(\Lcal_0)>-\infty$, let $V_0=\ker(G_1)$, $V_+=\ran(G_1)$, and write $G_2(h)=G_2^{(0)}+h G_2^{\mathrm{coh}}$ in block form on $V_+\oplus V_0$ with $B_0:=P_{V_+}G_2^{\mathrm{coh}}P_{V_+}$, $D_0:=P_{V_+}G_2^{\mathrm{coh}}P_{V_0}$, $E_0:=P_{V_0}G_2^{(0)}P_{V_0}\succeq 0$. As $|h|\to\infty$ along $hH$ ($H\neq 0$), the complete curvature obeys four mutually exclusive regimes:
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+\item \emph{Regime~0 (All-order immunity):} $G_2^{\mathrm{coh}}=0\implies\kcb(\delta_{hH}+\Lcal_0)\equiv\kcb(\Lcal_0)$.
+\item \emph{Regime~I (Internal rotation):} $D_0=0$ and $B_0\neq 0$ (satisfied whenever $[H,\Scal_1]\subseteq\Scal_1$ or $V_0=\{0\}$), yielding exact linear asymptotic scaling $\kcb(\delta_{hH}+\Lcal_0)=-c_1^\pm |h|+O(1)$ with $c_1^\pm=\lambda_{\max}(\mp G_{1,+}^{-1/2}B_0 G_{1,+}^{-1/2})$ (strictly positive on at least one sign, and on both signs whenever $B_0$ is indefinite, e.g., whenever $\Tr(G_{1,+}^{-1/2}B_0 G_{1,+}^{-1/2})=0$).
+\item \emph{Regime~II (Second-order hypoelliptic escape):} $D_0\neq 0$ and $\ran(D_0^*)\subseteq\ran(E_0)$ (realized when $[H,\Scal_1]\not\subseteq\Scal_1$ enters $\Scal_2$ and $E_0$ is strictly positive on that escape subspace), yielding Schur-complement quadratic collapse $\kcb(\delta_{hH}+\Lcal_0)=-c_2 h^2+O(|h|)$ with $c_2=\lambda_{\max}(G_{1,+}^{-1/2}D_0 E_0^+ D_0^* G_{1,+}^{-1/2})>0$.
+\item \emph{Regime~III (Uncontrolled escape beyond $\Scal_2$):} $\ran(D_0^*)\not\subseteq\ran(E_0)$, yielding instantaneous collapse $\kcb(\delta_{hH}+\Lcal_0)=-\infty$ for \emph{every} $h\neq 0$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Because $\delta_H(X)=i[H,X]$ is a $*$-derivation, substituting $\Lcal=\delta_H+\Lcal_0$ into~\eqref{eq:gamma} annihilates all $\delta_H$ terms, proving~\eqref{eq:gam_inv}. Substituting $\Gamma_\Lcal=\Gamma_{\Lcal_0}$ into~\eqref{eq:gamma2} splits $\Gamma_2^\Lcal=\Gamma_2^{\Lcal_0}+\tfrac{1}{2}(\Lcal_{\delta_H}\Gamma_{\Lcal_0})$, and applying the Jacobi identity $i[H,[L_\alpha,X]]-[L_\alpha,i[H,X]]=[i[H,L_\alpha],X]$ to each summand $[L_\alpha,X]^*[L_\alpha,Y]$ yields~\eqref{eq:lie_id}. Furthermore, if $v\in\ker(G_1)$ represents $X_v\in M_d\otimes M_N$ with $\Gamma_{\Lcal_0^{(d)}}(X_v,X_v)=0$, then $[L_\alpha,X_v]=0$ for every $\alpha$ (since $\gamma_\alpha>0$), annihilating both terms in~\eqref{eq:lie_id}; hence $P_{V_0}G_2^{\mathrm{coh}}P_{V_0}=0$ identically.
+
+(2) For $t>0$ and $X\in M_d\otimes M_N$, define $F(s):=e^{-2\kappa(t-s)}P_s^{(d)}(\Gamma_{\Lcal^{(d)}}(P_{t-s}^{(d)}X, P_{t-s}^{(d)}X))$ for $s\in[0,t]$. Differentiating in $s$ yields
+\[
+F'(s) = 2e^{-2\kappa(t-s)}P_s^{(d)}\!\Big(\Gamma_2^{\Lcal^{(d)}}(P_{t-s}^{(d)}X, P_{t-s}^{(d)}X) - \kappa\,\Gamma_{\Lcal^{(d)}}(P_{t-s}^{(d)}X, P_{t-s}^{(d)}X)\Big) \ge 0,
+\]
+using only the semigroup property and complete positivity of $P_s^{(d)}$ (no symmetry or detailed balance is needed). Integrating over $s\in[0,t]$ proves~\eqref{eq:grad_est}. When $\Tr\circ\Lcal=0$, applying $\tau=\tfrac{1}{N}\Tr$ yields $\mathcal{E}(P_t X):=\tau(\Gamma(P_t X,P_t X))\le e^{-2\kappa t}\mathcal{E}(X)$. For any eigenoperator $\Lcal X=-\lambda X$ with $\mathcal{E}(X)>0$, $e^{-2t\,\mathrm{Re}\,\lambda}\mathcal{E}(X)=\mathcal{E}(P_t X)\le e^{-2\kappa t}\mathcal{E}(X)$ for all $t>0$, forcing $\mathrm{Re}\,\lambda\ge\kappa$.
+
+(3) Differentiating $U_{-t}\Gamma_{\Lcal_0}(U_t X U_t^*, U_t Y U_t^*)U_t$ at $t=0$ gives $-\Lcal_{\delta_H}\Gamma_{\Lcal_0}(X,Y)$, so unitary covariance under $U_t=e^{itH}$ is equivalent to $G_2^{\mathrm{coh}}=0$. For $\Lcal_{I/N}(X)=\tfrac{\Tr X}{N}I-X$, $\Gamma_{\Lcal_{I/N}}(X,Y)=\tfrac{1}{2}(X^*Y+\tfrac{\Tr(X^*Y)}{N}I-\tfrac{\Tr(X^*)}{N}Y-\tfrac{\Tr(Y)}{N}X^*)$ is $U(N)$-covariant, hence immune to every $H=H^*$.
+
+(4) Since $P_{V_0}G_2^{\mathrm{coh}}P_{V_0}=0$, the Choi pencil on $V_+\oplus V_0$ takes the exact form
+\[
+G_2(h)-\kappa G_1 = \begin{pmatrix} A_0 + h B_0 - \kappa G_{1,+} & C_0 + h D_0 \\ C_0^* + h D_0^* & E_0 \end{pmatrix}, \qquad G_{1,+}\succ 0,\quad E_0\succeq 0.
+\]
+Because $\kcb(\Lcal_0)>-\infty$, we have $\ran(C_0^*)\subseteq\ran(E_0)$. In Regime~0 ($B_0=0,D_0=0$), $\kcb$ is constant. In Regime~I ($D_0=0,B_0\neq 0$), Schur elimination of $E_0$ leaves $(A_0-C_0 E_0^+ C_0^*)+h B_0-\kappa G_{1,+}$, yielding $\kcb(\delta_{hH}+\Lcal_0)=-c_1^\pm |h|+O(1)$. In Regime~II ($D_0\neq 0$ and $\ran(D_0^*)\subseteq\ran(E_0)$), Schur elimination yields the leading quadratic term $-h^2 D_0 E_0^+ D_0^*$ on $V_+$, which is nonzero and negative semidefinite because $D_0\neq 0$ and $E_0^+\succ 0$ on $\ran(E_0)$, giving $\kcb(\delta_{hH}+\Lcal_0)=-c_2 h^2+O(|h|)$ with $c_2>0$. In Regime~III ($\ran(D_0^*)\not\subseteq\ran(E_0)$), for any $h\neq 0$ we have $\ran(C_0^*+hD_0^*)\not\subseteq\ran(E_0)$ (since $\ran(C_0^*)\subseteq\ran(E_0)$), so no $\kappa\in\Rbb$ can render $G_2(h)-\kappa G_1\succeq 0$, proving $\kcb(\delta_{hH}+\Lcal_0)=-\infty$.
+\end{proof}
+
+\begin{remark}[Rank-1 Pure Dephasing Wall]\label{rem:f0_zero}
+A canonical Regime~III witness is the rank-$1$ pure-dephasing qubit $\Lcal_0(X)=\sigma_x X\sigma_x-X$ ($\kcb(\Lcal_0)=2$) driven by $H=h\sigma_z$: $[H,\sigma_x]=2i\sigma_y$ escapes $\Scal_2=\mathrm{span}\{\sigma_x\}$, and Suite~1 certifies $\kcb(0)=2$ collapsing instantaneously to $-\infty$ at $h=\tfrac{1}{10}$ (negative Choi inertia $2$ even at $\kappa=-10^6$).
+\end{remark}
+
+\section{Exact Quaternionic \texorpdfstring{$\mathrm{Herm}_3(\Hbb)$}{Herm3(H)} Reduction and Universal Chiral Curvature Rectification Bound \texorpdfstring{$\le 2$}{<= 2}}\label{sec:pauli_chiral}
+
+We now solve the full $6$-parameter driven Pauli qubit generator on $M_2(\Cbb)$:
+\begin{equation}\label{eq:pauli_gen}
+\Lcal_{\vec{\gamma},\vec{h}}(X) = i\big[\vec{h}\cdot\vec{\sigma}, X\big] + \sum_{j\in\{x,y,z\}} \gamma_j\big(\sigma_j X\sigma_j - X\big), \qquad \gamma_x,\gamma_y,\gamma_z\ge 0,\quad \vec{h}=(h_x,h_y,h_z)\in\Rbb^3.
+\end{equation}
+On the traceless Pauli basis $\{\sigma_x,\sigma_y,\sigma_z\}$, the Choi matrices $G_1,G_2$ are $6\times 6$ complex Hermitian matrices ($3\times 3$ blocks of $2\times 2$ matrices). A hidden anti-unitary Kramers symmetry collapses the entire $6$-parameter spectral problem to a $3\times 3$ quaternionic Hermitian matrix.
+
+\begin{theorem}[Quaternionic $\mathrm{Herm}_3(\Hbb)$ Reduction, Chiral Helicity Splitting, Universal AM--GM Rectification Bound $\le 2$, and Exact Rank-2 Laws]\label{thm:pauli_chiral}
+Let $\Lcal_{\vec{\gamma},\vec{h}}$ be the $6$-parameter driven Pauli generator~\eqref{eq:pauli_gen}. Identify $\Hbb=\mathrm{span}_\Rbb\{I_2,e_1,e_2,e_3\}\subset M_2(\Cbb)$ via $e_j:=i\sigma_j$ (so $e_1 e_2=-e_3$ cyclically, $q^*=q_0 I_2-\sum_j q_j e_j$, and $|q|^2=\sum_{\mu=0}^3 q_\mu^2$). Then:
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Kramers symmetry and exact $\mathrm{Herm}_3(\Hbb)$ Choi pencil:} $\Lcal_{\vec{\gamma},\vec{h}}$ commutes with the anti-unitary Kramers involution $K(X):=(i\sigma_y)\overline{X}(i\sigma_y)^*$. Consequently, every $2\times 2$ block of $G_1$ and $G_2$ lies in $\Hbb$, making $M(\kappa):=G_2-\kappa G_1\in\mathrm{Herm}_3(\Hbb)$ with diagonal entries $M_{00}=4(\gamma_y+\gamma_z)^2-2\kappa(\gamma_y+\gamma_z)$ (cyclic) and off-diagonal blocks
+\begin{align*}
+M_{01} &= \underbrace{\big(2h_z(\gamma_x-\gamma_y),\,2h_y(\gamma_x-\gamma_z),\,2h_x(\gamma_z-\gamma_y),\,0\big)}_{G_2^{\mathrm{coh}}[0,1]} + \underbrace{\big(0,\,0,\,0,\,4\gamma_z^2-2\kappa\gamma_z\big)}_{M_{01}^{\mathrm{diss}}(\kappa)},\\
+M_{02} &= \big(2h_y(\gamma_z-\gamma_x),\,2h_z(\gamma_x-\gamma_y),\,0,\,2h_x(\gamma_y-\gamma_z)\big) + \big(0,\,0,\,-(4\gamma_y^2-2\kappa\gamma_y),\,0\big),\\
+M_{12} &= \big(2h_x(\gamma_y-\gamma_z),\,0,\,2h_z(\gamma_y-\gamma_x),\,2h_y(\gamma_x-\gamma_z)\big) + \big(0,\,4\gamma_x^2-2\kappa\gamma_x,\,0,\,0\big).
+\end{align*}
+Every off-diagonal pair obeys exact quaternionic orthogonality $G_2^{\mathrm{coh}}[p,q]\perp_\Hbb M_{pq}^{\mathrm{diss}}(\kappa)$ and universal norm isotropy $|G_2^{\mathrm{coh}}[p,q]|^2 = 4\sum_{\mathrm{cyc}} h_x^2(\gamma_y-\gamma_z)^2$. Every generalized eigenvalue of $(G_2,G_1)$ is a Kramers doublet of multiplicity~$2$, and
+\begin{equation}\label{eq:moore_sq}
+\det_\Cbb(G_2-\kappa G_1) = \big[\det_{\mathrm{Moore}}(G_2-\kappa G_1)\big]^2, \qquad \det_{\mathrm{Moore}}(G_2-\kappa G_1) = 32\big(C_3\kappa^3 + C_2\kappa^2 + C_1\kappa + C_0\big),
+\end{equation}
+where $C_3=-\gamma_x\gamma_y\gamma_z$, $C_2=\sum_{\mathrm{cyc}}\gamma_x^2\gamma_y^2+4\gamma_x\gamma_y\gamma_z(\gamma_x+\gamma_y+\gamma_z)$,
+\begin{align}
+C_1 &= -\Big[2\sum_{\mathrm{cyc}}\gamma_x^2\gamma_y^2(\gamma_x+\gamma_y) + 4\gamma_x\gamma_y\gamma_z(\gamma_x^2+\gamma_y^2+\gamma_z^2) \nonumber\\
+&\qquad + 16\gamma_x\gamma_y\gamma_z\sum_{\mathrm{cyc}}\gamma_x\gamma_y - \sum_{\mathrm{cyc}}\gamma_x(\gamma_y-\gamma_z)^2 h_x^2\Big], \label{eq:pauli_c1}\\
+C_0 &= 4\sum_{\mathrm{cyc}}\gamma_x^3\gamma_y^3 + 12\gamma_x\gamma_y\gamma_z\Big(\sum_{\mathrm{cyc}}\gamma_x^2(\gamma_y+\gamma_z)+2\gamma_x\gamma_y\gamma_z\Big) \nonumber\\
+&\quad - \sum_{\mathrm{cyc}}(\gamma_y-\gamma_z)^2\big(\gamma_y\gamma_z+\gamma_x(\gamma_y+\gamma_z)+2\gamma_x^2\big)h_x^2 \nonumber\\
+&\quad - 2(\gamma_x-\gamma_y)(\gamma_y-\gamma_z)(\gamma_z-\gamma_x)h_x h_y h_z. \label{eq:pauli_c0}
+\end{align}
+\item \textbf{Exact Chiral Helicity Splitting and Universal AM--GM Rectification Bound $\le 2$:} Under Hamiltonian time reversal $\vec{h}\mapsto -\vec{h}$,
+\begin{equation}\label{eq:helicity_split}
+\det_{\mathrm{Moore}}(\vec{\gamma},+\vec{h};\kappa) - \det_{\mathrm{Moore}}(\vec{\gamma},-\vec{h};\kappa) = -128(\gamma_x-\gamma_y)(\gamma_y-\gamma_z)(\gamma_z-\gamma_x)h_x h_y h_z,
+\end{equation}
+independent of $\kappa$. For $\gamma_x,\gamma_y,\gamma_z>0$, $\kcb(\vec{\gamma},+\vec{h})\neq\kcb(\vec{\gamma},-\vec{h})$ if and only if $h_x h_y h_z(\gamma_x-\gamma_y)(\gamma_y-\gamma_z)(\gamma_z-\gamma_x)\neq 0$. Setting $\tilde{a}:=\tfrac{(\gamma_y-\gamma_z)^2}{\gamma_y\gamma_z}h_x^2$ (and cyclically $\tilde{b},\tilde{c}$) together with $s:=\sgn\big((\gamma_x-\gamma_y)(\gamma_y-\gamma_z)(\gamma_z-\gamma_x)h_x h_y h_z\big)\in\{-1,0,+1\}$, the large-drive asymptotic slopes $u_\pm:=\lim_{t\to\infty}\kcb(\vec{\gamma},\pm t\vec{h})/t$ are the unique smallest real roots of the universal depressed cubics
+\begin{equation}\label{eq:amgm_cubic}
+f_\pm(u) := u^3 - (\tilde{a}+\tilde{b}+\tilde{c})u \pm 2s\sqrt{\tilde{a}\tilde{b}\tilde{c}} = 0.
+\end{equation}
+All three roots of $f_\pm$ are real by AM--GM ($(\tilde{a}+\tilde{b}+\tilde{c})^3\ge 27\tilde{a}\tilde{b}\tilde{c}$), and the asymptotic chiral rectification ratio obeys the sharp universal bound
+\begin{equation}\label{eq:rect_bound}
+\frac{1}{2} \le \lim_{t\to\infty}\frac{|\kcb(\vec{\gamma},-t\vec{h})|}{|\kcb(\vec{\gamma},+t\vec{h})|} = \frac{|u_-|}{|u_+|} \le 2,
+\end{equation}
+attaining the extreme values $2$ and $\tfrac{1}{2}$ if and only if $\tilde{a}=\tilde{b}=\tilde{c}>0$ (the \emph{AM--GM magic ray}, where $f_\pm(u)=(u\mp r)^2(u\pm 2r)$ with $r=\sqrt{\tilde{a}}$).
+\item \textbf{All-Rational Chiral Diode Sign-Flip:} For $\vec{\gamma}=(9,4,1)$ and the magic-ray unit direction $\mathbf{n}=(\tfrac{2}{3},\tfrac{3}{8},\tfrac{6}{5})$, $\tilde{a}=\tilde{b}=\tilde{c}=1$, giving asymptotic slopes $u_+=-1$, $u_-=-2$ (exact rectification ratio $2$). At finite drive $t=12$, forward and reversed drives exhibit \emph{strictly opposite curvature signs}:
+\[
+\kcb(+12\mathbf{n})\in\Big(\frac{7605}{4096},\,\frac{3805}{2048}\Big)\approx +1.857 > 0 > -2.082\approx \kcb(-12\mathbf{n})\in\Big(-\frac{4265}{2048},\,-\frac{8525}{4096}\Big),
+\]
+with exact Choi inertias $(6,0,0)$ vs.\ $(4,0,2)$ at $\kappa=0$, while at $t=1000$ the finite-$t$ ratio lies in $(\tfrac{984}{493},\tfrac{1969}{985})\subset(1.9959,1.9990)$.
+\item \textbf{Exact $5$-Parameter Rank-2 ($\gamma_z=0$) Quadratic Law and Conical Cusp:} When $\gamma_x,\gamma_y>0$ and $\gamma_z=0$, $\det_{\mathrm{Moore}}$ reduces to a quadratic in $\kappa$:
+\begin{align}\label{eq:rank2_quad}
+\det_{\mathrm{Moore}}(\gamma_x,\gamma_y,0;\vec{h};\kappa) &= 32\gamma_x\gamma_y\Big[\gamma_x\gamma_y\kappa^2 - \big(2\gamma_x\gamma_y(\gamma_x+\gamma_y)-\gamma_x h_y^2-\gamma_y h_x^2\big)\kappa \nonumber\\
+&\quad + 4\gamma_x^2\gamma_y^2 - \gamma_y(2\gamma_x+\gamma_y)h_x^2 - \gamma_x(\gamma_x+2\gamma_y)h_y^2 \nonumber\\
+&\quad - (\gamma_x-\gamma_y)^2 h_z^2 + 2(\gamma_x-\gamma_y)h_x h_y h_z\Big].
+\end{align}
+In particular: (i) in the axisymmetric hypoelliptic case $\gamma_x=\gamma_y=g_\perp>0$, $h_z$ drops out identically and
+\begin{equation}\label{eq:conical_cusp}
+\kcb(g_\perp,g_\perp,0;\vec{h}) = 2g_\perp - \frac{h_\perp^2}{2g_\perp} - |h_\perp|\sqrt{\frac{h_\perp^2}{4g_\perp^2}+1} \qquad \big(h_\perp^2:=h_x^2+h_y^2\big),
+\end{equation}
+exhibiting an exact non-differentiable conical $-|h_\perp|$ cusp at $h_\perp=0$, exact zero crossing at $h_{\perp,c}=\tfrac{2g_\perp}{\sqrt{3}}$, and Regime~II quadratic asymptotics $-\tfrac{h_\perp^2}{g_\perp}$; (ii) in the internal-rotation case $h_x=h_y=0$,
+\begin{equation}\label{eq:internal_rot}
+\kcb(\gamma_x,\gamma_y,0;0,0,h_z) = \gamma_x+\gamma_y - |\gamma_x-\gamma_y|\sqrt{1+\frac{h_z^2}{\gamma_x\gamma_y}},
+\end{equation}
+exhibiting smooth Regime~I linear asymptotics $-\tfrac{|\gamma_x-\gamma_y|}{\sqrt{\gamma_x\gamma_y}}|h_z|$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Direct calculation on $e_j=i\sigma_j$ gives $K(e_j)=e_j$, so the $K$-fixed subalgebra of $M_2(\Cbb)$ is $\Hbb=\mathrm{span}_\Rbb\{I_2,e_1,e_2,e_3\}$. Since $\sigma_j K(\cdot)\sigma_j=K(\sigma_j\cdot\sigma_j)$ and $i[h_j\sigma_j, K(X)]=K(i[h_j\sigma_j,X])$, the entire generator $\Lcal_{\vec{\gamma},\vec{h}}$, hence $\Gamma$ and $\Gamma_2$, commute with $K$. Computing $\Gamma(\sigma_p,\sigma_q)$ and $\Gamma_2(\sigma_p,\sigma_q)$ directly yields the listed $\mathrm{Herm}_3(\Hbb)$ entries; quaternionic orthogonality and norm isotropy are verified algebraically (Lean \texttt{thm03}--\texttt{thm04}). For any $M\in\mathrm{Herm}_3(\Hbb)$, $\det_\Cbb(M)=[\det_{\mathrm{Moore}}(M)]^2$ with $\det_{\mathrm{Moore}}(M)=abc-a|q_{23}|^2-b|q_{13}|^2-c|q_{12}|^2+2\,\mathrm{Re}(q_{12}q_{23}q_{13}^*)$. Expanding this polynomial yields~\eqref{eq:moore_sq}--\eqref{eq:pauli_c0} (Lean \texttt{thm01}--\texttt{thm02}, \texttt{thm05}; confirmed against exact $6\times 6$ $\Qbb(i)$ determinants in Suite~1).
+
+(2) Under $\vec{h}\mapsto -\vec{h}$, every quadratic term in $C_1,C_0$ is even while only the cubic helicity term in $C_0$ flips sign, yielding~\eqref{eq:helicity_split} (Lean \texttt{thm06}). Setting $\vec{h}\mapsto \pm t\vec{h}$ and $\kappa=tu$ in $C_3\kappa^3+C_2\kappa^2+C_1\kappa+C_0=0$ and dividing by $-\gamma_x\gamma_y\gamma_z t^3$ as $t\to\infty$ gives~\eqref{eq:amgm_cubic}, whose discriminant $4(\tilde{a}+\tilde{b}+\tilde{c})^3-108\tilde{a}\tilde{b}\tilde{c}\ge 0$ is a sum of squares by AM--GM (Lean \texttt{thm09}). To establish~\eqref{eq:rect_bound}, set $S:=\tilde{a}+\tilde{b}+\tilde{c}>0$ and $P:=2\sqrt{\tilde{a}\tilde{b}\tilde{c}}\ge 0$, and without loss of generality take $s=-1$ so that $f_+(u)=u^3-Su-P$ and $f_-(u)=u^3-Su+P$. Since $f_-(-v)=-(v^3-Sv-P)$ and $f_+(-v)=-(v^3-Sv+P)$, the two negative root magnitudes $v_{\mathrm{small}}:=|u_+|>0$ and $v_{\mathrm{big}}:=|u_-|>0$ satisfy $v_{\mathrm{small}}^3-S v_{\mathrm{small}}+P=0$ (as its largest positive root, where $3v_{\mathrm{small}}^2\ge S$) and $v_{\mathrm{big}}^3-S v_{\mathrm{big}}-P=0$ (as its unique positive root), respectively. Evaluating $f_-$ at $u=-2v_{\mathrm{small}}$ (equivalently $w^3-Sw-P$ at $w=2v_{\mathrm{small}}$) gives
+\[
+f_-(-2v_{\mathrm{small}}) = (-2v_{\mathrm{small}})^3 - S(-2v_{\mathrm{small}}) + P = 3(P - 2v_{\mathrm{small}}^3) = -3v_{\mathrm{small}}(3v_{\mathrm{small}}^2 - S) \le 0
+\]
+using $P = S v_{\mathrm{small}} - v_{\mathrm{small}}^3$ (Lean \texttt{thm11}). Because $f_-(u)\to-\infty$ as $u\to-\infty$ and $f_-(0)=P\ge 0$, having $f_-(-2v_{\mathrm{small}})\le 0$ forces the unique negative root $u_-=-v_{\mathrm{big}}$ of $f_-$ to satisfy $u_-\ge -2v_{\mathrm{small}}$, i.e., $v_{\mathrm{big}}/v_{\mathrm{small}}\le 2$. Equality holds iff $3v_{\mathrm{small}}^2=S$, i.e., $v_{\mathrm{small}}$ is a double root of $v^3-Sv+P=0$, which occurs iff $S^3=27(P/2)^2$, i.e., $\tilde{a}=\tilde{b}=\tilde{c}$ (Lean \texttt{thm10}).
+
+(3)--(4) At $\vec{\gamma}=(9,4,1)$ and $\mathbf{n}=(\tfrac{2}{3},\tfrac{3}{8},\tfrac{6}{5})$, direct substitution gives $\tilde{a}=\tilde{b}=\tilde{c}=1$, and exact sign-flip and inertia bounds at $t=12$ and $t=1000$ are certified in Lean \texttt{thm12} and Suite~2. Setting $\gamma_z=0$ in~\eqref{eq:moore_sq}--\eqref{eq:pauli_c0} yields~\eqref{eq:rank2_quad}--\eqref{eq:internal_rot} (Lean \texttt{thm13}--\texttt{thm15}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_pauli_chiral_diode_and_hormander_trichotomy.pdf}
+\caption{(a) Four-Regime H\"ormander Escape Trichotomy (Theorem~\ref{thm:hormander}) across driven Pauli semigroups: all-order isotropic immunity (Regime~0), smooth internal-rotation linear collapse (Regime~I), hypoelliptic rank-$2$ conical $-|h|$ cusp with zero crossing $h_c=\tfrac{1}{2\sqrt{3}}$ and quadratic $-4h^2$ decay (Regime~II), and instantaneous rank-$1$ pure-dephasing collapse from $2$ to $-\infty$ (Regime~III). (b) Exact Chiral Curvature Rectification Diode (Theorem~\ref{thm:pauli_chiral}) on the all-rational magic ray $\vec{\gamma}=(9,4,1)$, $\mathbf{n}=(\tfrac{2}{3},\tfrac{3}{8},\tfrac{6}{5})$: shaded sign-flip window with certified witness at $t=12$ ($+1.857>0>-2.082$) and inset showing the rectification ratio approaching the universal AM--GM ceiling $2$.}
+\label{fig:hormander_diode}
+\end{figure}
+
+Figure~\ref{fig:hormander_diode} illustrates both the Four-Regime H\"ormander Escape Trichotomy and the Chiral Curvature Rectification Diode.
+
+\section{Exact Optimal Dephasing Window and Sharp \texorpdfstring{$|h_\perp|=1$}{|h\_perp|=1} Phase Transition on \texorpdfstring{$K_2(\gamma)$}{K2(gamma)}}\label{sec:k2_window}
+
+We next solve the exact finite-$\gamma$ competition between local pure dephasing and transverse coherent drive on the complete $2$-vertex Davies graph $K_2(\gamma)$ with symmetric jump rates $r_{01}=r_{10}=\tfrac{1}{2}$ and local dephasing $\gamma(E_{00}\cdot E_{00}+E_{11}\cdot E_{11}-I)$:
+\begin{equation}\label{eq:k2_gam}
+\Lcal_{K_2(\gamma),\vec{h}}(X) = i\big[\vec{h}\cdot\vec{\sigma}, X\big] + \frac{1}{4}\big(\sigma_x X\sigma_x - X\big) + \frac{1}{4}\big(\sigma_y X\sigma_y - X\big) + \frac{\gamma}{4}\big(\sigma_z X\sigma_z - X\big).
+\end{equation}
+At $h=0$, $\kcb(K_2(0))=\tfrac{1}{2}$, $\kcb(K_2(1))=\tfrac{3}{4}$ (matching the $SU(2)$-isotropic depolarizer $\Lcal_{I/2}$), and $\lim_{\gamma\to\infty}\kcb(K_2(\gamma),0)=1=\kcl(K_2)$.
+
+\begin{theorem}[Optimal Dephasing Window, Sharp $|h_\perp|=1$ Phase Transition, and Discontinuous Zeno Limit on $K_2(\gamma)$]\label{thm:k2_window}
+For $\Lcal_{K_2(\gamma),\vec{h}}$ in~\eqref{eq:k2_gam} with $\gamma\ge 0$ and transverse drive $h_\perp:=\sqrt{h_x^2+h_y^2}$ (the longitudinal component $h_z\sigma_z$ drops out identically by axisymmetry):
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Exact $\kappa=0$ stability boundary:} $\kcb(\Lcal_{K_2(\gamma),\vec{h}})>0$ if and only if
+\begin{equation}\label{eq:k2_boundary}
+h_\perp^2 < h_{\perp,c}^2(\gamma) := \frac{(2\gamma+1)^3}{4(\gamma-1)^2(2\gamma+3)},
+\end{equation}
+which equals $\tfrac{1}{12}$ at $\gamma=0$, diverges as an $SU(2)$-immunity pole at $\gamma=1$ (where $\kcb(\Lcal_{K_2(1),\vec{h}})\equiv\tfrac{3}{4}$ for all $\vec{h}$), and satisfies the strict excess identity
+\begin{equation}\label{eq:k2_excess}
+(2\gamma+1)^3 - 4(\gamma-1)^2(2\gamma+3) = 16\gamma^2 + 22\gamma - 11 > 0 \qquad \forall\,\gamma\ge 1,
+\end{equation}
+so $h_{\perp,c}^2(\gamma)>1$ strictly for every $\gamma>1$ with $\lim_{\gamma\to\infty}h_{\perp,c}^2(\gamma)=1^+$.
+\item \textbf{Sharp $|h_\perp|=1$ finite-vs-infinite window phase transition:}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+\item For $|h_\perp|\le\tfrac{1}{2\sqrt{3}}$: $\kcb>0$ for \emph{all} $\gamma\ge 0$.
+\item For $\tfrac{1}{2\sqrt{3}}<|h_\perp|\le 1$: $\kcb>0$ on a semi-infinite window $(\gamma_-(|h_\perp|),\infty)$ with $\gamma_-\in(0,1)$.
+\item For $|h_\perp|>1$: $\kcb>0$ \emph{only} inside a bounded optimal dephasing window $(\gamma_-(|h_\perp|),\gamma_+(|h_\perp|))$ containing $\gamma=1$ ($\gamma_-<1<\gamma_+<\infty$). Both under-dephasing ($\gamma<\gamma_-$) and over-dephasing ($\gamma>\gamma_+$) drive curvature strictly negative.
+\end{itemize}
+\item \textbf{Exact Discontinuous Coherent Quantum Zeno Limit:} For every $\vec{h}\in\Rbb^3$,
+\begin{equation}\label{eq:k2_zeno}
+\lim_{\gamma\to\infty}\kcb(\Lcal_{K_2(\gamma),\vec{h}}) = 1 - h_\perp^2.
+\end{equation}
+In particular, $\kzeno(K_2,\vec{h})<\kcl(K_2)=1$ strictly whenever $h_\perp\neq 0$, and $\kzeno<0$ for all $|h_\perp|>1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Rescaling $(\gamma_x,\gamma_y,\gamma_z)=(\tfrac{1}{4},\tfrac{1}{4},\tfrac{\gamma}{4})$ by $4$ to $(1,1,\gamma)$ with $h_x\mapsto 4h_\perp$ in Theorem~\ref{thm:pauli_chiral}(1) eliminates $h_z$ identically (Lean \texttt{thm08}) and yields $\det_{\mathrm{Moore}}(1,1,\gamma;4h_\perp,0,0;0)=128[(2\gamma+1)^3-4(\gamma-1)^2(2\gamma+3)h_\perp^2]$ (Lean \texttt{thm16}). Since $G_2\succ 0$ at $h_\perp=0$ and the leading $\kappa^3$ coefficient is $-\gamma<0$, the minimum root $\kcb$ is strictly positive iff $\det_{\mathrm{Moore}}(\kappa=0)>0$, proving~\eqref{eq:k2_boundary}. Polynomial expansion gives~\eqref{eq:k2_excess} (Lean \texttt{thm17}), proving $h_{\perp,c}^2(\gamma)>1$ on $(1,\infty)$ while decreasing monotonically to $1$ as $\gamma\to\infty$, which establishes the three-regime phase transition. At $|h_\perp|=\tfrac{3}{2}$, Lean \texttt{thm18} and Suite~3 certify Choi inertias $(4,0,2)$ at $\gamma=\tfrac{1}{4}$, $(6,0,0)$ at $\gamma=1$, and $(4,0,2)$ at $\gamma=4$. Finally, expanding $\det_{\mathrm{Moore}}(g_\perp,g_\perp,\gamma_z;h_x,h_y,h_z;\kappa)$ in powers of $\gamma_z$ yields leading cubic term $32g_\perp\gamma_z^3(32g_\perp^2-2h_\perp^2-8g_\perp\kappa)$ (Lean \texttt{thm19}); setting this coefficient to zero at $g_\perp=\tfrac{1}{4}$ gives the unique finite root $\kappa=1-h_\perp^2$ (while the other two roots diverge as $+2\gamma+O(1)$), proving~\eqref{eq:k2_zeno}.
+\end{proof}
+
+\section{Universal Coherent Quantum Zeno Curvature Deficit Master Equation, Spectator-Dephasing Shielding, and Non-Edge Dichotomy}\label{sec:zeno_master}
+
+We now generalize the coherent Zeno deficit from $N=2$ to arbitrary directed $N$-state Davies graphs. Consider an arbitrary directed finite-state Davies generator $\Lcal_R$ on $M_N(\Cbb)$ with jump rates $r_{ij}\ge 0$ ($r_{ii}=0$; no symmetry or detailed balance assumed), arbitrary Hermitian Hamiltonian $H=(H_{ij})\in M_N(\Cbb)$, and weighted local pure dephasing with strictly positive site weights $c=(c_0,\dots,c_{N-1})\in\Rbb_{>0}^N$:
+\begin{equation}\label{eq:driven_davies}
+\Lcal_{R,H,c;\gamma}(X) := i[H,X] + \sum_{i\neq j} r_{ij}\Big(E_{ji} X E_{ij} - \tfrac{1}{2}\{E_{ii}, X\}\Big) + \gamma\sum_{a=0}^{N-1} c_a\Big(E_{aa} X E_{aa} - \tfrac{1}{2}\{E_{aa}, X\}\Big).
+\end{equation}
+On the full $N^3$-dimensional Choi basis $\{(E_{ab},w):0\le a,b,w<N\}$ (where $(E_{ab},w)$ indexes the $w$-th coordinate inside the $N\times N$ Choi block associated with $E_{ab}$), partition the modes into three disjoint sectors:
+\begin{align*}
+\Dcal &:= \{(a,a,w): 0\le a,w<N\} \quad (|\Dcal|=N^2,\;\text{Cartan diagonal sector}),\\
+\Ocal_{\mathrm{fast}} &:= \{(a,b,b): a\neq b\} \quad (|\Ocal_{\mathrm{fast}}|=N(N-1),\;\text{fast diagonal-witness coherences}),\\
+\Ocal_{\mathrm{slow}} &:= \{(a,b,w): a\neq b,\; w\neq b\} \quad (|\Ocal_{\mathrm{slow}}|=N(N-1)(N-2)),
+\end{align*}
+and isolate the non-edge kernel subsector $\Ocal_{\mathrm{slow}}^{\ker}:=\{(a,b,w)\in\Ocal_{\mathrm{slow}}: r_{wb}=0\}$, setting $\Mcal:=\Dcal\cup\Ocal_{\mathrm{slow}}^{\ker}$ (notice $\Mcal=\Dcal$ whenever $R$ is complete, $r_{ij}>0$ for all $i\neq j$).
+
+\begin{theorem}[Universal Coherent Quantum Zeno Curvature Deficit Master Equation, Spectator-Dephasing Shielding, All-to-All $K_N$ Law, and Non-Edge Dichotomy]\label{thm:zeno_master}
+Let $\Lcal_{R,H,c;\gamma}$ be as in~\eqref{eq:driven_davies} with $c_a>0$ for all $a$, and set $\kzeno(R,H,c):=\lim_{\gamma\to\infty}\kcb(\Lcal_{R,H,c;\gamma})$.
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Exact $O(N^2)$ Coherent Zeno Master Equation:} On $\Ocal_{\mathrm{fast}}=\bigsqcup_{a=0}^{N-1}\Ocal_{\mathrm{fast}}^{(a)}$ (grouped by fixed row index $a$), the leading $\Theta(\gamma^2)$ block of $G_2$ is block-diagonal with $(N-1)\times(N-1)$ positive-definite blocks
+\begin{equation}\label{eq:M_deph}
+\big(M_{\mathrm{deph}}^{(a)}\big)_{b,b'} = \frac{1}{4}c_a^2 + \frac{1}{4}\delta_{bb'}(c_b^2 + 2c_a c_b) \qquad (b,b'\neq a).
+\end{equation}
+The leading $\Theta(\gamma)$ off-diagonal coupling $C_a\in\Cbb^{(N-1)\times|\Mcal|}$ between $\Ocal_{\mathrm{fast}}^{(a)}$ and $\Mcal=\Dcal\cup\Ocal_{\mathrm{slow}}^{\ker}$ is given explicitly by
+\begin{equation}\label{eq:C_a}
+(C_a)_{b,(a_2,b_2,w_2)} = \frac{i}{4}\big(c_a f_{a,(a_2,b_2,w_2)}(a) - c_b f_{a,(a_2,b_2,w_2)}(b)\big),
+\end{equation}
+where $f_{a,(a_2,b_2,w_2)}(j):=\mathbf{1}_{w_2=b_2}(\delta_{j,a_2}H_{aj}-\delta_{j,a}H_{ja_2})+\delta_{a,a_2}(\delta_{j,b_2}H_{jw_2}-\delta_{j,w_2}H_{b_2 j})$. Eliminating $\Ocal_{\mathrm{fast}}$ by Schur complement yields the exact Zeno Choi pencil $(G_1|_{\Mcal}, A_{\mathrm{Zeno}})$ on $\Mcal$:
+\begin{equation}\label{eq:zeno_master}
+A_{\mathrm{Zeno}} := G_2^{\mathrm{cl+coh,jump}}\big|_{\Mcal} - \sum_{a=0}^{N-1} C_a^*\big(M_{\mathrm{deph}}^{(a)}\big)^{-1} C_a,
+\end{equation}
+where $G_2^{\mathrm{cl+coh,jump}}|_{\Mcal}$ is the $\gamma=0$ block of $G_2(\Lcal_{R,H,0})$ restricted to $\Mcal$. Every mode in $\Ocal_{\mathrm{slow}}\setminus\Ocal_{\mathrm{slow}}^{\ker}$ ($r_{wb}>0$) has $G_1=\tfrac{1}{2}r_{wb}>0$ and $G_2=\tfrac{1}{2}r_{wb}(c_a+c_b)\gamma+O(1)\to+\infty$ and decouples with $O(\gamma^{-1})$ correction. Consequently, $\kzeno(R,H,c)=\sup\{\kappa\in\Rbb: A_{\mathrm{Zeno}}-\kappa G_1|_{\Mcal}\succeq 0\}$. All diagonal Hamiltonian entries $H_{ii}$ drop out identically (Bohr-gauge invariance).
+\item \textbf{Exact Closed-Form Uniform-Dephasing Penalty ($c_a\equiv 1$):} When $c_a\equiv 1$, Sherman--Morrison inversion yields $(M_{\mathrm{deph}}^{(a)})^{-1}=\tfrac{4}{3}(I-\tfrac{1}{N+2}J)$ (with $J$ the $(N-1)\times(N-1)$ all-ones matrix). On any Cartan vector $g=(g^{(w)}_a)_{a,w}\in\Cbb^{N^2}$, the coherent Zeno penalty takes the exact closed form
+\begin{equation}\label{eq:pen_unif}
+\mathrm{Pen}_{\mathrm{deph}}(g) = \frac{1}{12}\sum_{a=0}^{N-1}\left[\sum_{w\neq a}\big|H_{aw}(g^{(w)}_a - g^{(w)}_w)\big|^2 + \frac{3N+2}{N+2}\left|\sum_{w\neq a} H_{aw}(g^{(w)}_a - g^{(w)}_w)\right|^2\right].
+\end{equation}
+\item \textbf{Single-Edge Dimension Law and Spectator-Dephasing Shielding:} For a single coherent edge $H=h(E_{01}+E_{10})$ on uniform-dephasing $K_N$, the per-endpoint penalty coefficient is strictly increasing in $N$,
+\begin{equation}\label{eq:c_N}
+c_N := \frac{1}{12}\left(1 + \frac{3N+2}{N+2}\right) = \frac{N+1}{3(N+2)} \in \left[\frac{1}{4},\,\frac{1}{3}\right) \qquad \forall\,N\ge 2,
+\end{equation}
+giving $\kzeno(K_3, E_{01}+E_{10}, \mathbf{1})=-\tfrac{1}{2}$. For $N=3$ with non-uniform dephasing $c=(1,1,s)$ ($s>0$, where site~$2$ is a \emph{spectator} uncoupled to $H$), exact inversion of $M_{\mathrm{deph}}^{(0)}=\tfrac{1}{4}\bigl(\begin{smallmatrix}4&1\\1&(s+1)^2\end{smallmatrix}\bigr)$ yields the \emph{Spectator-Dephasing Shielding Law}
+\begin{equation}\label{eq:spectator_shield}
+c_3(s) = \frac{(s+1)^2}{(2s+1)(2s+3)} = \frac{1}{4} + \frac{1}{4(2s+1)(2s+3)},
+\end{equation}
+which decreases strictly from $\tfrac{4}{15}$ ($s=1$) to $\tfrac{1}{4}$ as $s\to\infty$, strictly \emph{raising} $\kzeno(K_3,E_{01}+E_{10},(1,1,s))$ from $-\tfrac{1}{2}$ at $s=1$ to $(-0.408,-0.407)$ at $s=10$.
+\item \textbf{Exact All-to-All Complete Graph $K_N$ Law:} For $K_N$ ($r_{ij}=\tfrac{1}{N}$ for $i\neq j$) with uniform dephasing $c_a\equiv 1$ and all-to-all coherent drive $H=h(J_N-I_N)$, the $S_N$-trivial mode dominates every non-trivial irrep for all $N\ge 2$ ($\tfrac{N^3}{2(N+2)}\ge\tfrac{N}{6}$), yielding
+\begin{equation}\label{eq:kn_exact}
+\kzeno\big(K_N,\, h(J_N-I_N),\, \mathbf{1}\big) = \frac{N+2}{2N} - \frac{N^3}{2(N+2)} h^2 \qquad \forall\,N\ge 2,\;\forall\,h\in\Rbb,
+\end{equation}
+with critical drive threshold $h_c^{\mathrm{Zeno}}(K_N)=\tfrac{N+2}{N^2}\sim N^{-1}$.
+\item \textbf{Exact Non-Edge Zeno Dichotomy (Distance-$\ge 3$ Zero-Threshold Catastrophe vs.\ Distance-$2$ Hard Zeno Wall):} Suppose $H$ couples a non-edge pair $a\neq b$ with $r_{ba}=0$ (so the Cartan mode $e_{(a,a,b)}\in\ker(G_1)$):
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+\item \emph{Distance-$\ge 3$ non-edge ($r_{ba}=0$ and $(R^2)_{ba}:=\sum_k r_{bk}r_{ka}=0$):} The bare diagonal $G_2^{\mathrm{cl}}((a,a,b),(a,a,b))=\tfrac{1}{4}(R^2)_{ba}$ vanishes identically, whereas the Zeno penalty obeys $\mathrm{Pen}_{\mathrm{deph}}(e_{(a,a,b)})=c_{\mathrm{eff}}(a,b;c)|H_{ab}|^2>0$. Hence $\langle e_{(a,a,b)},A_{\mathrm{Zeno}}e_{(a,a,b)}\rangle < 0$ for \emph{every} $H_{ab}\neq 0$, forcing instantaneous \emph{zero-threshold catastrophe} $\kzeno(R,H,c)=-\infty$ (and linear $-\Theta(\gamma)$ finite-$\gamma$ divergence; verified on $P_4+\tfrac{1}{1000}H_{03}$ in Suite~4).
+\item \emph{Distance-$2$ non-edge ($r_{ba}=0$ and $(R^2)_{ba}>0$):} The $2$-hop dissipative paths endow $e_{(a,a,b)}$ with positive bare weight $\tfrac{1}{4}(R^2)_{ba}>0$, shielding $\kzeno>-\infty$ for small $|H_{ab}|$ up to a sharp finite \emph{Hard Zeno Wall} $h_{\mathrm{wall}}>0$ obeying the universal Cartan upper bound $h_{\mathrm{wall}}^2\le\tfrac{(R^2)_{ba}}{4c_{\mathrm{eff}}(a,b;c)}$ (strictly tightened by $\Ocal_{\mathrm{slow}}^{\ker}$ hybridization), above which $A_{\mathrm{Zeno}}|_{\ker G_1}$ becomes indefinite and $\kzeno$ jumps discontinuously to $-\infty$ (on uniform-dephasing $P_3+hH_{02}$, exact wall $h_{\mathrm{wall}}^2=\tfrac{15}{32}$, vs.\ Cartan upper bound $\tfrac{15}{16}$).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Write $\Lcal=\Lcal_{R,H}+\gamma\Lcal_D$ with $\Lcal_D(X)=\sum_a c_a(E_{aa}XE_{aa}-\tfrac{1}{2}\{E_{aa},X\})$. Because $[E_{ii},E_{ab}]=(\delta_{ia}-\delta_{ib})E_{ab}$,~\eqref{eq:gam_inv} yields for $a\neq b$:
+\[
+\Gamma_{\Lcal_D}(E_{ab},E_{a'b'}) = \frac{1}{2}\delta_{aa'}\big(\delta_{bb'}(c_a+c_b)+(1-\delta_{bb'})c_a\big)E_{bb'},
+\]
+supported strictly on $\Ocal_{\mathrm{fast}}=\{(a,b,b):a\neq b\}$. Repeating the evaluation for $\Gamma_2^{\Lcal_D}$ yields the $\Theta(\gamma^2)$ block-diagonal matrix $M_{\mathrm{deph}}^{(a)}$ in~\eqref{eq:M_deph} with diagonal $\tfrac{1}{4}(c_a+c_b)^2$ and off-diagonal $\tfrac{1}{4}c_a^2$. Since $\Gamma_{\Lcal_D}$ vanishes identically on $\Dcal\cup\Ocal_{\mathrm{slow}}$, the $\Theta(\gamma)$ cross-term in $G_2$ arises solely from $\Gamma_2^{\mathrm{coh}}(\delta_H,\Lcal_D)$ in~\eqref{eq:lie_id}, whose matrix elements between $\Ocal_{\mathrm{fast}}^{(a)}$ and $\Mcal$ equal~\eqref{eq:C_a}. Eliminating $\Ocal_{\mathrm{fast}}$ by Schur complement cancels $\gamma^2/\gamma^2=1$ identically, giving~\eqref{eq:zeno_master} as $\gamma\to\infty$. Every $(a,b,w)\in\Ocal_{\mathrm{slow}}$ ($a\neq b,w\neq b$) has $G_1$ diagonal $\tfrac{1}{2}r_{wb}$ and leading $G_2$ diagonal $\tfrac{1}{2}r_{wb}(c_a+c_b)\gamma$: modes with $r_{wb}>0$ have generalized eigenvalue $\Theta(\gamma)\to+\infty$ and decouple, while modes with $r_{wb}=0$ lie in $\ker(G_1)$ with $O(1)$ entries and remain in $\Mcal$. Every $H_{ii}$ cancels identically in $f_{a,(a_2,b_2,w_2)}(j)$ because diagonal entries appear only as $H_{ii}-H_{ii}=0$.
+
+(2) At $c_a\equiv 1$, $M_{\mathrm{deph}}^{(a)}=\tfrac{1}{4}(3I+J)$ on $\Cbb^{N-1}$ has Sherman--Morrison inverse $\tfrac{4}{3}(I-\tfrac{1}{N+2}J)$ (Lean \texttt{thm20}). Evaluating~\eqref{eq:C_a} on a Cartan vector $g=(g^{(w)}_a)$ gives $(C_a g)_b=\tfrac{i}{4}[u^{(a)}_b+\sum_{w\neq a}u^{(a)}_w]$ where $u^{(a)}_w:=H_{aw}(g^{(w)}_a-g^{(w)}_w)$. Using $J^2=(N-1)J$ gives $(I+J)(I-\tfrac{1}{N+2}J)(I+J)=I+\tfrac{3N+2}{N+2}J$ (Lean \texttt{thm21}), proving~\eqref{eq:pen_unif}.
+
+(3) For $H=h(E_{01}+E_{10})$ at $c_a\equiv 1$,~\eqref{eq:pen_unif} gives $c_N=\tfrac{1}{12}(1+\tfrac{3N+2}{N+2})=\tfrac{N+1}{3(N+2)}$, strictly increasing in $N$ and bounded in $[\tfrac{1}{4},\tfrac{1}{3})$ (Lean \texttt{thm22}). For $N=3$ and $c=(1,1,s)$, $4M_{\mathrm{deph}}^{(0)}=\bigl(\begin{smallmatrix}4&1\\1&(s+1)^2\end{smallmatrix}\bigr)$ has determinant $(2s+1)(2s+3)$ and $(C_0 g)=\tfrac{i}{4}(2,1)^T(g^{(1)}_0-g^{(1)}_1)$; evaluating $(2,1)\,\mathrm{adj}(4M_{\mathrm{deph}}^{(0)})(2,1)^T=4(s+1)^2$ gives~\eqref{eq:spectator_shield}, strictly decreasing in $s$ (Lean \texttt{thm23}).
+
+(4) On $K_N$ ($r_{ij}=\tfrac{1}{N}$) with $H=h(J_N-I_N)$, $S_N$ symmetry decomposes $A_{\mathrm{Zeno}}-\kappa G_1|_{\Dcal}$ into the $1$D trivial mode ($g^{(w)}_a-g^{(w)}_w\equiv 1$) and orthogonal irreps. On the trivial mode, $G_1=\tfrac{N-1}{2}$, $G_2^{\mathrm{cl}}=\tfrac{(N+2)(N-1)}{4N}$, and $\mathrm{Pen}_{\mathrm{deph}}=\tfrac{N^3(N-1)}{4(N+2)}h^2$ (Lean \texttt{thm24}), giving $\kappa_{\mathrm{triv}}=\tfrac{N+2}{2N}-\tfrac{N^3}{2(N+2)}h^2$. Every orthogonal irrep has $S_a=0$ and penalty $\tfrac{N}{6}h^2\le\tfrac{N^3}{2(N+2)}h^2$ for all $N\ge 2$ (Lean \texttt{thm25}), proving~\eqref{eq:kn_exact} (certified directly in exact $\Qbb(i)$ Choi arithmetic for $N=2,3,4$ in Suite~4 and Lean \texttt{thm26}).
+
+(5) Because $\Gamma_R(E_{aa},E_{aa})_{bb}=\tfrac{1}{2}r_{ba}=0$, the unit Cartan vector $e_{(a,a,b)}$ lies in $\ker(G_1)$. Its bare $G_2^{\mathrm{cl+coh,jump}}$ diagonal entry is purely the classical $2$-hop contribution $\tfrac{1}{4}\sum_k r_{bk}r_{ka}=\tfrac{1}{4}(R^2)_{ba}$ (since $G_2^{\mathrm{coh,jump}}(E_{aa},E_{aa})_{bb}=0$ for diagonal $E_{aa}$ at $r_{ba}=0$), while its Zeno penalty is $c_{\mathrm{eff}}(a,b;c)|H_{ab}|^2>0$ (with $c_{\mathrm{eff}}>0$ for all $c\in\Rbb_{>0}^N$, equaling $c_N=\tfrac{N+1}{3(N+2)}$ when $c\equiv\mathbf{1}$). Thus $\langle e_{(a,a,b)},A_{\mathrm{Zeno}}e_{(a,a,b)}\rangle=\tfrac{1}{4}(R^2)_{ba}-c_{\mathrm{eff}}|H_{ab}|^2$. Whenever $(R^2)_{ba}=0$ (distance $\ge 3$), this entry is strictly negative for every $H_{ab}\neq 0$, violating $A_{\mathrm{Zeno}}|_{\ker G_1}\succeq 0$ and forcing $\kzeno=-\infty$. Whenever $(R^2)_{ba}>0$ (distance $2$), the entry turns strictly negative for $|H_{ab}|^2>(R^2)_{ba}/(4c_{\mathrm{eff}})$, establishing a finite wall $h_{\mathrm{wall}}^2\le (R^2)_{ba}/(4c_{\mathrm{eff}})$; Suite~4 certifies the exact $\Ocal_{\mathrm{slow}}^{\ker}$-hybridized wall $h_{\mathrm{wall}}^2=\tfrac{15}{32}$ on $P_3+hH_{02}$ (finite at $h=\tfrac{13693}{20000}$, $-\infty$ at $h=\tfrac{34233}{50000}$, and $\kcb(\gamma=100)<-100$ at $h=1$) alongside the zero-threshold catastrophe on $P_4+\tfrac{1}{1000}H_{03}$.
+\end{proof}
+
+\begin{remark}[Exact Complex-Peierls Asymmetric Verification]\label{rem:cplx_peierls}
+Suite~4 independently verifies~\eqref{eq:zeno_master} against the full $27\times 27$ exact $\Qbb(i)$ Choi matrix at $\gamma=500$ on a non-symmetric, non-complete path $P_3$ with unequal rates $r_{01}=\tfrac{3}{2},r_{10}=\tfrac{7}{10},r_{12}=\tfrac{11}{10},r_{21}=\tfrac{9}{10}$, complex Peierls-flux Hamiltonian ($H_{01}=\tfrac{4}{5}+\tfrac{3}{5}i$, $H_{12}=\tfrac{2}{5}-\tfrac{1}{2}i$, nonzero diagonal $H_{ii}$), and asymmetric dephasing $c=(\tfrac{6}{5},\tfrac{7}{10},\tfrac{23}{10})$: the $13\times 13$ Zeno Master Equation on $\Dcal\cup\Ocal_{\mathrm{slow}}^{\ker}$ matches the full $27\times 27$ Choi curvature within $10^{-3}$ at $\gamma=500$ ($O(\gamma^{-1})$ convergence to $(-0.305,-0.304)$).
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_optimal_dephasing_window_and_zeno_deficit_wf4.pdf}
+\caption{(a) Exact stability phase diagram of $K_2(\gamma)+i[h_\perp\sigma_x,\cdot]$ (Theorem~\ref{thm:k2_window}): positive-curvature phase (teal), negative-curvature phase (rose), $SU(2)$ immunity pole at $\gamma=1$, sharp $|h_\perp|=1$ transition separating unbounded windows $(\gamma_-,\infty)$ (illustrated at $|h_\perp|=\tfrac{3}{4}$, $\kzeno=\tfrac{7}{16}$) from bounded optimal windows $(\gamma_-,\gamma_+)$ (illustrated at $|h_\perp|=\tfrac{3}{2}$ with certified witness points at $\gamma=\tfrac{1}{4},1,4$). (b) Exact all-to-all Coherent Quantum Zeno Curvature Deficit law $\kzeno(K_N,h(J_N-I_N))=\tfrac{N+2}{2N}-\tfrac{N^3}{2(N+2)}h^2$ for $N=2,\dots,6$ (squares mark exact $\Qbb(i)$ Choi certificates), with inset showing $K_3$ Spectator-Dephasing Shielding $c_3(s)=\tfrac{(s+1)^2}{(2s+1)(2s+3)}$ decreasing strictly from $\tfrac{4}{15}$ toward $\tfrac{1}{4}$.}
+\label{fig:window_zeno}
+\end{figure}
+
+Figure~\ref{fig:window_zeno} displays the exact $K_2(\gamma)$ phase diagram, the $K_N$ all-to-all Zeno law, and $K_3$ Spectator-Dephasing Shielding.
+
+\section{48-Vertex \texorpdfstring{$W(F_4)$}{W(F4)} RG Bridge Coherent Zeno Thresholds and Non-Edge Dichotomy}\label{sec:wf4_zeno}
+
+Finally, we apply Theorem~\ref{thm:zeno_master} to the $48$-vertex $W(F_4)$ renormalization-group (RG) bridge $G_{\mathrm{RG}}(F_4;\alpha,\beta;\gamma)$ of~\cite{ErikssonC23,ErikssonC24,ErikssonC25}, whose vertex set is the $48$-root system $F_4=L\sqcup S$ ($24$ long roots of norm$^2=8$, $24$ short roots of norm$^2=4$) with $14$-regular directed rate matrix
+\[
+R(\alpha,\beta) = \frac{1}{2}\big(A_{LL} + A_{SS60}\big) + \alpha A_{LS} + \beta A_{SL} \qquad (\alpha,\beta>0),
+\]
+where each root has $8$ intra-shell $60^\circ$ neighbors and $6$ inter-shell $45^\circ$ neighbors ($A_{\mathrm{RG}}:=A_{LS}+A_{SL}$), stabilized by the $48$-element Weyl group $W(B_3)$ fixing any root $w\in F_4$. Adding uniform local dephasing $c_a\equiv 1$ and $W(F_4)$-invariant inter-shell coherent tunneling $H=h_{\mathrm{RG}}A_{\mathrm{RG}}$ preserves $W(B_3)$ symmetry and reduces the $W(B_3)$-trivial Cartan sector at $w\in\{L,S\}$ to a $2\times 2$ rational pencil on the $(x,y)=(\text{intra-shell},\text{inter-shell})$ basis.
+
+\begin{theorem}[48-Vertex $W(F_4)$ RG Bridge Coherent Zeno Thresholds and Non-Edge Dichotomy]\label{thm:wf4_zeno}
+Consider $G_{\mathrm{RG}}(F_4;\alpha,\beta;\gamma)$ with uniform local dephasing ($c_a\equiv 1$) and $W(F_4)$-invariant coherent Hamiltonian $H$:
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item \textbf{Exact inter-shell Zeno penalty weight:} For inter-shell tunneling $H=h_{\mathrm{RG}}A_{\mathrm{RG}}$, each root $w$ has $6$ inter-shell neighbors ($Q_w=6$, $|S_w|^2=36$) and $N=48$ ($\tfrac{3N+2}{N+2}=\tfrac{146}{50}=\tfrac{73}{25}$). By~\eqref{eq:pen_unif}, the coherent Zeno penalty on the $W(B_3)$-trivial $(x,y)$ subspace acts purely on the inter-shell coordinate $y$ with exact rational weight
+\begin{equation}\label{eq:wf4_peny}
+\mathrm{pen}_y(h_{\mathrm{RG}}) = \frac{1}{12}\left(6 + \frac{73}{25}\cdot 36\right) h_{\mathrm{RG}}^2 = \frac{463}{50} h_{\mathrm{RG}}^2.
+\end{equation}
+\item \textbf{Exact rational $W(B_3)$-trivial tunneling thresholds and Short-Root Dominance:} On both the bare $2\times 2$ Cartan matrix $G_2^{\mathrm{bare}}$ and the exact $2$-hop Schur-complemented classical curvature matrix $S_{\mathrm{cl}}$ (eliminating all $2$-hop non-edges), the $W(B_3)$-trivial block remains positive semidefinite iff $h_{\mathrm{RG}}^2\le h_{\mathrm{RG,crit}}^2$, with exact rational thresholds listed in Table~\ref{tab:wf4}. At the strong-coupling tricritical point $(\alpha,\beta)=(12,\tfrac{25}{3})$ ($g=10,z=\tfrac{25}{36}$ from~\cite{ErikssonC25}), short roots impose a strictly tighter coherent tunneling ceiling than long roots in both bare and exact $2$-hop-Schur bounds:
+\[
+h_{\mathrm{RG,crit}}^2(S) = \frac{473\,136\,875}{3\,438\,238} \approx 137.610 < 228.386 \approx \frac{15\,742\,005\,900}{68\,927\,273} = h_{\mathrm{RG,crit}}^2(L).
+\]
+\item \textbf{Exact $W(F_4)$ Non-Edge Coherent Zeno Dichotomy:} Among non-edge root pairs of $G_{\mathrm{RG}}(F_4)$:
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+\item All $336$ distance-$3$ directed pairs---comprising the $24$ long antipodes ($LL_{180}$), $24$ short antipodes ($SS_{180}$), and $288$ $135^\circ$ opposite-shell pairs ($SL_{135}, LS_{135}$)---have $(R^2)_{uv}=0$, so any nonzero coherent coupling across them triggers instantaneous \emph{zero-threshold catastrophe} $\kzeno=-\infty$.
+\item The $144$ directed $90^\circ$ short-root non-edge pairs ($A_{SS90}$, $6$ per short root) lie at graph distance~$2$ with $5$ two-hop paths ($4$ intra-shell short paths + $1$ inter-shell path via a long root, giving $(R^2)_{uv}=1+\alpha\beta$), hence obey a finite Hard Zeno Wall bounded above by $h_{90}^2\le \tfrac{1+\alpha\beta}{4 c_{48}}=\tfrac{75}{98}(1+\alpha\beta)$ (above which $\kzeno=-\infty$).
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Exact rational $W(B_3)$-trivial coherent tunneling thresholds $h_{\mathrm{RG,crit}}^2$ on the $48$-vertex $W(F_4)$ RG bridge (Theorem~\ref{thm:wf4_zeno}, Lean \texttt{thm27}--\texttt{thm28}, Suite~5), comparing bare $G_2^{\mathrm{bare}}$ and exact $2$-hop Schur-complemented $S_{\mathrm{cl}}$ matrices.}
+\label{tab:wf4}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Regime $(\alpha,\beta)$ \& Shell} & \textbf{Bare $G_2^{\mathrm{bare}}$ $(2\times 2)$} & \textbf{$h_{\mathrm{RG,crit}}^2$ (bare)} & \textbf{$h_{\mathrm{RG,crit}}^2$ ($2$-hop Schur)} & \textbf{Decimal (Schur)} \\
+\midrule
+Isotropic $(1,1)$, $L$ \& $S$ & $\bigl(\begin{smallmatrix}59/2 & -6\\ -6 & 42\end{smallmatrix}\bigr)$ & $\dfrac{120\,300}{27\,317}$ ($\approx 4.404$) & $\dfrac{199\,050}{49\,541}$ & $4.01788$ \\[6pt]
+Tricritical $(12,\tfrac{25}{3})$, Long $L$ & $\bigl(\begin{smallmatrix}1511/2 & -1128\\ -1128 & 4068\end{smallmatrix}\bigr)$ & $\dfrac{180\,099\,000}{699\,593}$ ($\approx 257.434$) & $\dfrac{15\,742\,005\,900}{68\,927\,273}$ & $228.38574$ \\[6pt]
+Tricritical $(12,\tfrac{25}{3})$, Short $S$ & $\bigl(\begin{smallmatrix}1423/2 & -1150\\ -1150 & 3375\end{smallmatrix}\bigr)$ & $\dfrac{107\,881\,250}{658\,849}$ ($\approx 163.742$) & $\dfrac{473\,136\,875}{3\,438\,238}$ & $137.61027$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{proof}
+(1) Direct evaluation of~\eqref{eq:pen_unif} at $N=48$, $Q_w=6$, $|S_w|^2=36$ gives $\tfrac{1}{12}(6+\tfrac{73}{25}\cdot 36)=\tfrac{463}{50}$ (Lean \texttt{thm27}).
+(2) On the $2\times 2$ $W(B_3)$-trivial projection $\bigl(\begin{smallmatrix}a & b\\ b & d\end{smallmatrix}\bigr)$ (with $a>0$), subtracting $\diag(0,\mathrm{pen}_y)$ preserves positive semidefiniteness iff $a(d-\mathrm{pen}_y)-b^2\ge 0$, i.e., $h_{\mathrm{RG}}^2\le \tfrac{ad-b^2}{a\cdot(463/50)}$. Exact $14\times 14$ rational $2$-hop Schur elimination on the full $48$-root system in Suite~5 produces every entry of Table~\ref{tab:wf4}; the bare thresholds and strict short-root dominance are independently proved in Lean \texttt{thm28}.
+(3) Exhaustive exact integer enumeration over all $48\times 47=2256$ directed pairs of $F_4$ in Suite~5 verifies that $A_{SS90}$ has exactly $144$ directed pairs, each with $0$ one-hop edges and $5$ two-hop paths ($4$ intra-shell of rate $\tfrac{1}{2}\cdot\tfrac{1}{2}$ plus $1$ inter-shell of rate $\beta\alpha$, giving $(R^2)_{uv}=1+\alpha\beta$), whereas exactly $336$ directed pairs have zero one-hop and zero two-hop paths. Applying Theorem~\ref{thm:zeno_master}(5) with $c_{48}=\tfrac{49}{150}$ yields both the zero-threshold catastrophe on all $336$ distance-$3$ pairs and the Cartan hard-wall upper bound $\tfrac{1+\alpha\beta}{4\cdot(49/150)}=\tfrac{75}{98}(1+\alpha\beta)$ on $A_{SS90}$.
+\end{proof}
+
+\section{Dual Machine-Checked and Zero-Float Verification}\label{sec:verify}
+
+Every algebraic identity, determinant factorization, rational inertia certificate, and graph-distance count in Theorems~\ref{thm:hormander}--\ref{thm:wf4_zeno} is verified by two independent layers publicly archived under the MIT license at \url{https://github.com/lluiseriksson/quaternionic-chiral-zeno-curvature}:
+
+\begin{sloppypar}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Layer 1 (Standalone Lean~4.36.0 Formalization):} The file {\small\nolinkurl{lean/QuaternionicChiralZenoCurvature.lean}} depends solely on \texttt{Init} (zero Mathlib) and compiles cleanly under {\small\texttt{lean -DwarningAsError=true}} with zero \texttt{sorry}, zero warnings, and zero custom axioms (only standard kernel axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, or axiom-free \texttt{decide}). Its $28$ theorems (\texttt{thm01}--\texttt{thm28}) prove: quaternion norm multiplicativity and associativity (\texttt{thm01}--\texttt{thm02}); Pauli quaternionic orthogonality, norm isotropy, exact $6$-parameter Moore cubic, helicity splitting, isotropic/axisymmetric immunity (\texttt{thm03}--\texttt{thm08}); AM--GM sum-of-squares discriminant, magic-ray double-root factorization, universal rectification bound $\le 2$, and all-rational diode sign-flip at $t=12$ (\texttt{thm09}--\texttt{thm12}); rank-$2$ quadratic, conical cusp, and internal-rotation linear law (\texttt{thm13}--\texttt{thm15}); $K_2(\gamma)$ stability boundary, strict phase-transition excess, bounded window witness at $|h_\perp|=\tfrac{3}{2}$, and Zeno limit cubic coefficient (\texttt{thm16}--\texttt{thm19}); Sherman--Morrison Zeno inverse, universal penalty identity, single-edge law $c_N$, $K_3$ spectator-dephasing shielding $c_3(s)$, all-to-all $K_N$ law, $S_N$ irrep dominance, and exact $N=2,\dots,6$ evaluations (\texttt{thm20}--\texttt{thm26}); and $W(F_4)$ penalty weight $\tfrac{463}{50}$ and critical bare thresholds (\texttt{thm27}--\texttt{thm28}).
+\item \textbf{Layer 2 (Zero-Float Exact $\Qbb(i)$ Python Suite):} The script {\small\nolinkurl{verify/verify_zero_float.py}} uses only exact Gaussian rational arithmetic (\texttt{fractions.Fraction} over $\Qbb(i)$) and exact Hermitian $LDL^T$ Sylvester inertia with zero floating-point operations (AST-audited by Suite~6, status {\small\nolinkurl{ZERO_FLOAT_AST_CLEAN}}). All $6/6$ suites pass and emit {\small\nolinkurl{verify/c26_exact_certificate.json}} with deterministic SHA-256 digest
+\begin{center}
+\footnotesize\nolinkurl{master_sha256 = ac75014e18c0a2354b4e39a1b3057c3efa9a58127be28984ddf3fa6c07536a2e}.
+\end{center}
+\end{itemize}
+\end{sloppypar}
+
+\section{Discussion and Open Problems}\label{sec:outlook}
+
+The exact theory developed here demonstrates that coherent Hamiltonian drives do not merely perturb Bakry--\'Emery curvature smoothly: they trigger sharp algebraic phase transitions governed by Kramers quaternionic geometry, H\"ormander commutator depth, Schur-complement Zeno interference, and graph distance. Three concrete open problems arise naturally:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item \textbf{Higher-Dimensional Chiral Curvature Rectification Ceilings:} Does the universal AM--GM ceiling $2$ of Theorem~\ref{thm:pauli_chiral} generalize to a sharp $N$-dependent rectification ceiling for $SU(N)$-generalized Weyl--Heisenberg driven Lindbladians on $M_N(\Cbb)$ ($N\ge 3$), or can multi-level non-Kramers chiral pencils exceed~$2$?
+\item \textbf{Finite-$\gamma$ Optimal Dephasing Windows for $N\ge 3$:} On $K_2(\gamma)$, Theorem~\ref{thm:k2_window} showed that the optimal dephasing window is bounded iff $|h_\perp|>1$ and unbounded otherwise, anchored by the $SU(2)$ immunity pole $\gamma=1$. Characterizing the exact finite-$\gamma$ optimal dephasing window $(\gamma_-,\gamma_+)$ around the $SU(N)$-isotropic depolarizer $\Lcal_{I/N}$ for driven $K_N(\gamma)$ ($N\ge 3$) remains open.
+\item \textbf{Entropic and Non-Tracial Counterparts of Chiral Rectification and Zeno Deficit:} Because coherent drift $\delta_H$ breaks detailed balance, the Carlen--Maas / Datta--Rouz\'e gradient-flow framework~\cite{CarlenMaas2017,CarlenMaas2020,DattaRouze2020} does not directly apply without a non-equilibrium steady-state metric. Determining whether the chiral diode sign-flip and the Coherent Quantum Zeno Curvature Deficit persist for complete modified logarithmic Sobolev constants (CLSI) of driven Lindblad semigroups is an intriguing analytic challenge.
+\end{enumerate}
+
+\begin{thebibliography}{12}
+\bibitem{BakryEmery1985}
+D.~Bakry and M.~\'Emery, \emph{Diffusions hypercontractives}, S\'eminaire de Probabilit\'es XIX, Lecture Notes in Math.\ \textbf{1123}, Springer (1985), 177--206.
+
+\bibitem{BrannanGaoJunge2022}
+M.~Brannan, L.~Gao, and M.~Junge, \emph{Complete logarithmic Sobolev inequalities via Ricci curvature bounded below}, Adv.\ Math.\ \textbf{394} (2022), 108129.
+
+\bibitem{CarlenMaas2017}
+E.~A.~Carlen and J.~Maas, \emph{Gradient flow and entropy inequalities for quantum Markov semigroups with detailed balance}, J.\ Funct.\ Anal.\ \textbf{273} (2017), 1810--1869.
+
+\bibitem{CarlenMaas2020}
+E.~A.~Carlen and J.~Maas, \emph{Non-commutative calculus, optimal transport and functional inequalities in dissipative quantum systems}, J.\ Stat.\ Phys.\ \textbf{178} (2020), 319--378.
+
+\bibitem{DattaRouze2020}
+N.~Datta and C.~Rouz\'e, \emph{Relating relative entropy, optimal transport and Fisher information: a quantum HWI inequality}, Ann.\ Henri Poincar\'e \textbf{21} (2020), 2115--2150.
+
+\bibitem{ErikssonC18}
+L.~Eriksson, \emph{The Quantum Bochner--Sherman--Morrison Master Equation for Complete Bakry--\'Emery Curvature of Finite-State Davies Semigroups}, AIRR \texttt{ARR-2026-0B97X9S3M48T8J9Z} (2026).
+
+\bibitem{ErikssonC23}
+L.~Eriksson, \emph{Closing the Cartan--Killing Quantum Ricci Classification and the Chevalley Sign Dichotomy: Unconditional All-Rank Global Equality for $B_n$ and $C_n$, Structure-Constant Collapse, and Self-Dual $W(F_4)$ RG-Bridge Optimality}, AIRR \texttt{ARR-2026-1YEPNQ1A288J6A8S} (2026).
+
+\bibitem{ErikssonC24}
+L.~Eriksson, \emph{The Asymmetric Non-Tracial Quantum Bochner--Sherman--Morrison Master Equation: Dephasing-Removal Collapse on Complete Thermal Graphs, Secularization-Induced Sign Flip on Thermal Hypercubes, Chiral Cycle Flatness, and $W(F_4)$ Thermal Symmetry Breaking}, AIRR \texttt{ARR-2026-6FWGPKZRVA9DF9PZ} (2026).
+
+\bibitem{ErikssonC25}
+L.~Eriksson, \emph{The Dephasing-Augmented Asymmetric Quantum Bochner--Sherman--Morrison Master Equation: Exact Curvature of Generalized Depolarizing Semigroups, the Thermal Qubit Anti-Zeno Dip, Quantum-to-Classical Zeno Interpolation, and $W(B_3)$-Selective Healing on the $W(F_4)$ RG Bridge}, AIRR \texttt{ARR-2026-6S8P655C6N8GM9P2} (2026).
+
+\bibitem{FacchiPascazio2008}
+P.~Facchi and S.~Pascazio, \emph{Quantum Zeno dynamics: mathematical and physical aspects}, J.\ Phys.\ A: Math.\ Theor.\ \textbf{41} (2008), 493001.
+
+\bibitem{GKS1976}
+V.~Gorini, A.~Kossakowski, and E.~C.~G.~Sudarshan, \emph{Completely positive dynamical semigroups of $N$-level systems}, J.\ Math.\ Phys.\ \textbf{17} (1976), 821--825.
+
+\bibitem{LiJungeLaRacuente2020}
+H.~Li, M.~Junge, and N.~LaRacuente, \emph{Graph H\"ormander systems}, arXiv:2006.14578 (2020).
+
+\bibitem{Lindblad1976}
+G.~Lindblad, \emph{On the generators of quantum dynamical semigroups}, Commun.\ Math.\ Phys.\ \textbf{48} (1976), 119--130.
+
+\bibitem{MisraSudarshan1977}
+B.~Misra and E.~C.~G.~Sudarshan, \emph{The Zeno's paradox in quantum theory}, J.\ Math.\ Phys.\ \textbf{18} (1977), 756--763.
+
+\bibitem{WirthZhang2021}
+M.~Wirth and H.~Zhang, \emph{Complete gradient estimates of quantum Markov semigroups}, Commun.\ Math.\ Phys.\ \textbf{387} (2021), 761--791.
+
+\bibitem{WirthZhang2023}
+M.~Wirth and H.~Zhang, \emph{Curvature-dimension conditions for symmetric quantum Markov semigroups}, Ann.\ Henri Poincar\'e \textbf{24} (2023), 717--750.
+\end{thebibliography}
+
+\end{document}
