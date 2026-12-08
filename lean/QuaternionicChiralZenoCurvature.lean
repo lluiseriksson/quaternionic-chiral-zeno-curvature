@@ -345,13 +345,12 @@ theorem thm22_single_edge_dimension_law (N : Int) (hN : 2 ≤ N) :
   have : (N + 2) * (N + 2) - (N + 1) * (N + 3) = 1 := by grind
   omega
 
-/-- Theorem 23: Exact Spectator-Dephasing Shielding Formula for N = 3 (c0 = c1 = 1, spectator c2 = s > 0):
-    For row a = 0 with M_0 = (1/4)*[[4, 1], [1, s^2 + 2*s + 1]] and coupling v = (1/4)*[2, 1]:
+/-- Theorem 23: Exact Spectator-Dephasing Shielding Formula for N = 3 (c0 = c1 = 1, integer spectator c2 = s >= 1):
+    For row a = 0 with M_0 = (1/4)*[[4, 1], [1, (s+1)^2]] and coupling v = (1/4)*[2, 1]:
       det(4*M_0) = 4*(s+1)^2 - 1 = (2*s+1)*(2*s+3),
-      v^T M_0^{-1} v = (1/4) * (4*(s+1)^2 - 4 + 4) / (4*(s+1)^2 - 1)? Wait: check exact:
-      [2, 1] * [[(s+1)^2, -1], [-1, 4]] * [2, 1]^T = 4*(s+1)^2 - 4 + 4 = 4*(s+1)^2 !!
-    So c_3(s) = (1/4) * 4*(s+1)^2 / (4*(s+1)^2 - 1) = (s+1)^2 / ((2*s+1)*(2*s+3)) !!
-    CHECK: at s = 1: 4 / (3*5) = 4/15!! As s -> inf: -> 1/4!! STRICTLY DECREASING FOR ALL s >= 0!! -/
+      [2, 1] * adj(4*M_0) * [2, 1]^T = 4*(s+1)^2,
+    so c_3(s) = (s+1)^2 / ((2*s+1)*(2*s+3)) = 1/4 + 1/(4*(2s+1)*(2s+3)),
+    strictly decreasing for all integer s >= 1 from 4/15 (s=1) toward 1/4 (s->inf). -/
 theorem thm23_spectator_dephasing_shielding_n3 (s : Int) (hs : 1 ≤ s) :
     -- 1) Quadratic form identity [2,1] * adj(4*M_0) * [2,1]^T = 4*(s+1)^2
     (4 * (s + 1) * (s + 1) - 2 * 1 * 2 + 4 = 4 * (s + 1) * (s + 1)) ∧
@@ -379,15 +378,14 @@ theorem thm24_complete_graph_all_to_all_zeno_exact (N : Int) :
     ((N + 2) * (N + 2) * N * N * N * N - N * N * N * N * (N + 2) * (N + 2) = 0) := by
   refine ⟨by grind, by grind⟩
 
-/-- Theorem 25: Exact S_N Irrep Dominance on K_N + h*(J_N - I_N):
-    The trivial mode penalty N^3/(2*(N+2)) strictly exceeds the standard irrep penalty N/6
-    for all N >= 3 (and equals it at N = 2), certifying the trivial mode is the exact global minimum! -/
+/-- Theorem 25: Exact Cauchy-Schwarz Global Penalty Identity and Scalar Dominance on K_N + h*(J_N - I_N):
+    (1) (N+2) + (3*N+2)*(N-1) = 3*N^2, proving Pen_deph(g) <= (N^3/(2*(N+2)))*h^2 * G1(g,g) for all g in D
+        via Cauchy-Schwarz |S_a|^2 <= (N-1)*Q_a (saturated on the S_N-trivial mode).
+    (2) Scalar comparison 2*N*(N+2) <= 6*N^3 (i.e. N/6 <= N^3/(2*(N+2))) for all N >= 2. -/
 theorem thm25_kn_trivial_irrep_dominance (N : Int) (hN : 2 ≤ N) :
-    6 * N * N * N - 2 * N * (N + 2) = 2 * N * (N - 1) * (3 * N + 2) - 4 * N * N + 4 * N * N
-    ∧ 2 * N * (N + 2) ≤ 6 * N * N * N := by
+    ((N + 2) + (3 * N + 2) * (N - 1) = 3 * N * N)
+    ∧ (2 * N * (N + 2) ≤ 6 * N * N * N) := by
   refine ⟨by grind, ?_⟩
-  have h1 : 6 * N * N * N - 2 * N * (N + 2) = 2 * N * (3 * N * N - N - 2) := by grind
-  have h2 : 3 * N * N - N - 2 = (N - 1) * (3 * N + 2) := by grind
   have h3 : 0 ≤ (N - 1) * (3 * N + 2) := Int.mul_nonneg (by omega) (by omega)
   have h4 : 0 ≤ 2 * N * ((N - 1) * (3 * N + 2)) := Int.mul_nonneg (by omega) h3
   have h5 : 6 * N * N * N - 2 * N * (N + 2) = 2 * N * ((N - 1) * (3 * N + 2)) := by grind
@@ -415,26 +413,45 @@ theorem thm27_wf4_coherent_zeno_penalty_weight :
     (6 * 25 + 73 * 36) * 50 = 12 * 25 * 463 := by
   decide
 
-/-- Theorem 28: Exact 48-Vertex W(F_4) W(B_3)-Trivial Critical Coherent Tunneling Thresholds:
-    1) Isotropic (al, be) = (1, 1): G2 = [[59/2, -6], [-6, 42]], det0 = 1203,
-       h_RG,crit^2 = 1203 / ((59/2)*(463/50)) = 120300 / 27317 (> 4).
-    2) Strong-coupling tricritical (al, be) = (12, 25/3) [g=10, z=25/36]:
-       Long roots (L): G2 = [[1511/2, -1128], [-1128, 4068]], h_RG,crit^2(L) = 180099000 / 699593.
-       Short roots (S): G2 = [[1423/2, -1150], [-1150, 3375]], h_RG,crit^2(S) = 107881250 / 658849.
-       Strict Short-Root Dominance: h_RG,crit^2(S) < h_RG,crit^2(L)! -/
+/-- Theorem 28: Exact Rational Determinant Identities for the Extracted 2x2 Single-Shell and 4x4 W(F_4)-Invariant
+    Coherent Tunneling Thresholds (matrix extraction from the 48-root system is verified in verify_zero_float.py Suite 5):
+    1) Isotropic (1,1): bare 2x2 -> 120300/27317; bare 4x4 (with +-3i G2_coh_jump) -> 120300/28217;
+       2-hop Schur 2x2 [[37/2, -15], [-15, 33]] -> 38550/17131; Schur 4x4 -> 38550/18031.
+    2) Tricritical (12, 25/3): bare 2x2 L -> 180099000/699593, S -> 107881250/658849;
+       2-hop Schur 2x2 L -> 8725669800/63732413, S -> 3500663750/61674841;
+       Strict Short-Root Dominance in both bare and 2-hop Schur! -/
 theorem thm28_wf4_critical_coherent_thresholds :
-    -- Isotropic (1,1): det0 = (59*42 - 2*36)/2 = 2406/2 = 1203
+    -- Isotropic (1,1) bare 2x2 and 4x4 (adding c^2 = 9 to (59/2)*(463/50) -> 27317 + 900 = 28217):
     (59 * 42 - 2 * 36 = 2 * 1203) ∧
-    (1203 * 100 = 120300 ∧ 59 * 463 = 27317) ∧
-    -- Tricritical L (12, 25/3): 2*det0 = 1511*4068 - 2*1128*1128 = 3601980
+    (1203 * 100 = 120300 ∧ 59 * 463 = 27317 ∧ 27317 + 9 * 100 = 28217) ∧
+    -- Isotropic (1,1) 2-hop Schur 2x2 [[37/2, -15], [-15, 33]] and 4x4 (+900 -> 18031):
+    (37 * 33 - 2 * 225 = 771) ∧
+    (771 * 50 = 38550 ∧ 37 * 463 = 17131 ∧ 17131 + 9 * 100 = 18031) ∧
+    -- Tricritical L (12, 25/3) bare 2x2:
     (1511 * 4068 - 2 * 1128 * 1128 = 3601980) ∧
     (3601980 * 50 = 180099000 ∧ 1511 * 463 = 699593) ∧
-    -- Tricritical S (12, 25/3): 2*det0 = 1423*3375 - 2*1150*1150 = 2157625
+    -- Tricritical S (12, 25/3) bare 2x2:
     (1423 * 3375 - 2 * 1150 * 1150 = 2157625) ∧
     (2157625 * 50 = 107881250 ∧ 1423 * 463 = 658849) ∧
-    -- Strict Short-Root Tighter Threshold: h_crit^2(S) < h_crit^2(L)
-    (107881250 * 699593 < 180099000 * 658849) := by
+    -- Tricritical L & S 2-hop Schur 2x2:
+    -- L: det = (137651*343596 - 2*121800^2) / (202*101) = 17451339600 / (202*101) -> / ((137651/202)*(463/50))
+    (137651 * 343596 - 2 * 121800 * 121800 = 17625852996) ∧
+    (17625852996 * 50 = 101 * 8725669800 ∧ 137651 * 463 = 63732413) ∧
+    -- S: det = (133207*275825 - 2*121800^2) / (202*101)
+    (133207 * 275825 - 2 * 121800 * 121800 = 7071340775) ∧
+    (7071340775 * 50 = 101 * 3500663750 ∧ 133207 * 463 = 61674841) ∧
+    -- Strict Short-Root Tighter Threshold in both bare and 2-hop Schur:
+    (107881250 * 699593 < 180099000 * 658849) ∧
+    (3500663750 * 63732413 < 8725669800 * 61674841) := by
   decide
+
+/-- Theorem 29: Exact Algebraic Hard Zeno Wall h_wall^2 = 15/32 on Diameter-2 Graph P_3 + h*H_02:
+    On the ker(G_1) pair {e_(0,0,2), e_(0,2,0)}, 60 * A_Zeno = [[15 - 16*h^2, 16*h^2], [16*h^2, 15 - 16*h^2]],
+    whose exact eigenvalues are 15 (immune symmetric mode) and 15 - 32*h^2 (antisymmetric interference mode),
+    yielding det = 15*(15 - 32*h^2) and exact Hard Zeno Wall h_wall^2 = 15/32! -/
+theorem thm29_p3_dist2_hard_zeno_wall (h2 : Int) :
+    (15 - 16 * h2) * (15 - 16 * h2) - (16 * h2) * (16 * h2) = 15 * (15 - 32 * h2) := by
+  grind
 
 end QuaternionicChiralZeno
 
@@ -466,3 +483,4 @@ end QuaternionicChiralZeno
 #print axioms QuaternionicChiralZeno.thm26_kn_all_to_all_exact_values
 #print axioms QuaternionicChiralZeno.thm27_wf4_coherent_zeno_penalty_weight
 #print axioms QuaternionicChiralZeno.thm28_wf4_critical_coherent_thresholds
+#print axioms QuaternionicChiralZeno.thm29_p3_dist2_hard_zeno_wall

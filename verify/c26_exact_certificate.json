@@ -1,6 +1,6 @@
 {
   "cycle": 26,
-  "master_sha256": "ac75014e18c0a2354b4e39a1b3057c3efa9a58127be28984ddf3fa6c07536a2e",
+  "master_sha256": "01a75dfaabce991e3ea63115cb259d7bc8f9791ed0bfd3174ad8763a6b5f2b84",
   "paper_id": "ARR-2026-6CP940BKE88ET8R2",
   "suite1": {
     "isotropic_kcb": "3/4",
@@ -57,20 +57,32 @@
       "K3_h1": "-28/15",
       "K3_h1/2": "19/120",
       "K4_h1": "-55/12",
-      "K4_h1/2": "-7/12"
+      "K4_h1/2": "-7/12",
+      "K5_h1": "-288/35",
+      "K5_h1/2": "-429/280",
+      "K6_h1": "-77/6",
+      "K6_h1/2": "-65/24"
     },
     "p3_cplx_zeno_bracket": "(-305/1000, -304/1000)",
     "p3_dist2_wall_h2_exact": "15/32",
     "p3_nonedge_h02_gam0_kcb": "3/10",
     "p3_nonedge_h02_gam100_lt_minus100": true,
-    "p4_dist3_h_1e_3_neg_inertia": 4,
+    "p4_dist2_h02_1e_3_zeno_and_gam10_neg": [
+      2,
+      8
+    ],
+    "p4_dist3_h_1e_3_zeno_and_gam10_neg": [
+      4,
+      4
+    ],
     "suite4_status": "PASS"
   },
   "suite5": {
     "dist3_zero_threshold_non_edge_pairs": 336,
     "ss90_dist2_non_edge_pairs": 144,
+    "ss90_oslow_witness_verified": true,
     "suite5_status": "PASS",
-    "wf4_thresholds": {
+    "wf4_2x2_single_shell": {
       "isotropic_1_1_L": {
         "G2_bare": [
           [
@@ -84,16 +96,16 @@
         ],
         "G2_schur": [
           [
-            "107/4",
-            "-33/4"
+            "37/2",
+            "-15"
           ],
           [
-            "-33/4",
-            "159/4"
+            "-15",
+            "33"
           ]
         ],
         "h_RG_crit2_bare": "120300/27317",
-        "h_RG_crit2_schur": "199050/49541"
+        "h_RG_crit2_schur": "38550/17131"
       },
       "isotropic_1_1_S": {
         "G2_bare": [
@@ -108,16 +120,16 @@
         ],
         "G2_schur": [
           [
-            "107/4",
-            "-33/4"
+            "37/2",
+            "-15"
           ],
           [
-            "-33/4",
-            "159/4"
+            "-15",
+            "33"
           ]
         ],
         "h_RG_crit2_bare": "120300/27317",
-        "h_RG_crit2_schur": "199050/49541"
+        "h_RG_crit2_schur": "38550/17131"
       },
       "tricritical_12_25o3_L": {
         "G2_bare": [
@@ -132,16 +144,16 @@
         ],
         "G2_schur": [
           [
-            "148871/202",
-            "-115896/101"
+            "137651/202",
+            "-121800/101"
           ],
           [
-            "-115896/101",
-            "394050/101"
+            "-121800/101",
+            "343596/101"
           ]
         ],
         "h_RG_crit2_bare": "180099000/699593",
-        "h_RG_crit2_schur": "15742005900/68927273"
+        "h_RG_crit2_schur": "8725669800/63732413"
       },
       "tricritical_12_25o3_S": {
         "G2_bare": [
@@ -156,16 +168,26 @@
         ],
         "G2_schur": [
           [
-            "70547/101",
-            "-235125/202"
+            "133207/202",
+            "-121800/101"
           ],
           [
-            "-235125/202",
-            "649225/202"
+            "-121800/101",
+            "275825/101"
           ]
         ],
         "h_RG_crit2_bare": "107881250/658849",
-        "h_RG_crit2_schur": "473136875/3438238"
+        "h_RG_crit2_schur": "3500663750/61674841"
+      }
+    },
+    "wf4_4x4_global_brackets": {
+      "isotropic_1_1": {
+        "h_bare_bracket": "(103/50, 207/100)",
+        "h_schur_bracket": "(73/50, 147/100)"
+      },
+      "tricritical_12_25o3": {
+        "h_bare_bracket": "(51/5, 1021/100)",
+        "h_schur_bracket": "(147/25, 589/100)"
       }
     }
   },

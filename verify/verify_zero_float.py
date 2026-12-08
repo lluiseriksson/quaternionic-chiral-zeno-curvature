@@ -17,10 +17,12 @@ Suites:
   Suite 3: Exact K_2(gamma) + h*sigma_x Optimal Dephasing Window [gamma_-(h), gamma_+(h)] &
            |h|=1 finite-vs-infinite window phase transition via exact 6x6 Q(i) LDL* inertia
   Suite 4: Exact Universal Coherent Quantum Zeno Master Equation in Q(i): K_N all-to-all exact law
-           (N=2,3,4), K_3 single-edge + spectator-dephasing shielding, P_3 complex-Peierls with
-           O_slow^ker vs full 27x27 Q(i) Choi, and P_3 + H_02 Non-Edge Zeno Catastrophe
-  Suite 5: Exact 48-vertex W(F_4) RG Bridge Coherent Zeno certification (bare & 2-hop Schur S_cl
-           W(B_3)-trivial critical thresholds + 90-deg non-edge A_SS90 Zeno catastrophe)
+           (N=2,3,4,5,6), K_3 single-edge + spectator-dephasing shielding, P_3 complex-Peierls with
+           O_slow^ker vs full 27x27 Q(i) Choi, P_3 + h*H_02 exact Hard Zeno Wall h_wall^2 = 15/32,
+           and zero-threshold finite-gamma + Zeno catastrophes on P_4 + (1/1000)*H_03 and P_4 + (1/1000)*H_02
+  Suite 5: Exact 48-vertex W(F_4) RG Bridge Coherent Zeno certification (corrected -1/2 2-hop Schur S_cl,
+           2x2 single-shell & 4x4 W(F_4)-invariant Hermitian thresholds with G2_coh_jump, plus
+           336 distance-3 pairs & explicit 4-root A_SS90 O_slow^ker zero-threshold catastrophe witness)
   Suite 6: Strict AST zero-float self-audit (ZERO_FLOAT_AST_CLEAN) + canonical master_sha256
 """
 
@@ -641,7 +643,7 @@ def build_zeno_master_qi(R, H, c_vec):
 def run_suite_4():
     """Suite 4: Universal Coherent Quantum Zeno Master Equation in exact Q(i)."""
     kn_certs = {}
-    for N in [2, 3, 4]:
+    for N in [2, 3, 4, 5, 6]:
         R = [[ZERO if i == j else Fraction(1, N) for j in range(N)] for i in range(N)]
         for h in [HALF, ONE]:
             H = [[Q0 if i == j else QI(h) for j in range(N)] for i in range(N)]
@@ -698,7 +700,16 @@ def run_suite_4():
     assert hermitian_ldlt_inertia(mat_sub(A_wlo, mat_smul(Fraction(-1000000), G1_wlo)))[2] == 0
     assert hermitian_ldlt_inertia(mat_sub(A_whi, mat_smul(Fraction(-1000000), G1_whi)))[2] == 2
 
-    # (b) Distance-3 Zero-Threshold Instantaneous Catastrophe on P_4 + (1/1000)*H_03!
+    # Exact 2x2 ker(G1) interference block on {e_(0,0,2), e_(0,2,0)} at h=1: [[-1/60, 4/15], [4/15, -1/60]]
+    p3_modes = [(a, a, w) for a in range(3) for w in range(3)] + [
+        (a, b, w) for a in range(3) for b in range(3) if a != b
+        for w in range(3) if w != b and R_p3[w][b] == ZERO
+    ]
+    i002, i020 = p3_modes.index((0, 0, 2)), p3_modes.index((0, 2, 0))
+    assert A_nez[i002][i002] == QI(Fraction(-1, 60)) and A_nez[i020][i020] == QI(Fraction(-1, 60))
+    assert A_nez[i002][i020] == QI(Fraction(4, 15)) and A_nez[i020][i002] == QI(Fraction(4, 15))
+
+    # (b) Distance-3 Zero-Threshold Instantaneous Catastrophe on P_4 + (1/1000)*H_03 (Zeno & finite gam=10)
     R_p4 = [[ZERO]*4 for _ in range(4)]
     for i in range(3):
         R_p4[i][i + 1] = ONE
@@ -710,6 +721,20 @@ def run_suite_4():
     G1_p4, A_p4 = build_zeno_master_qi(R_p4, H_03, [ONE, ONE, ONE, ONE])
     p4_neg = hermitian_ldlt_inertia(mat_sub(A_p4, mat_smul(Fraction(-1000000), G1_p4)))[2]
     assert p4_neg == 4
+    G1_p4f, G2_p4f = build_full_choi_qi(R_p4, H_03, [Fraction(10)]*4)
+    p4_fin_neg = hermitian_ldlt_inertia(mat_sub(G2_p4f, mat_smul(Fraction(-1000000), G1_p4f)))[2]
+    assert p4_fin_neg == 4
+
+    # (c) Distance-2 non-edge on diameter-3 graph P_4 + (1/1000)*H_02: zero-threshold O_slow^ker catastrophe!
+    H_p4_02 = [[Q0]*4 for _ in range(4)]
+    H_p4_02[0][2] = QI(h_tiny)
+    H_p4_02[2][0] = QI(h_tiny)
+    G1_p4_02, A_p4_02 = build_zeno_master_qi(R_p4, H_p4_02, [ONE, ONE, ONE, ONE])
+    p4_02_zeno_neg = hermitian_ldlt_inertia(mat_sub(A_p4_02, mat_smul(Fraction(-1000000), G1_p4_02)))[2]
+    assert p4_02_zeno_neg == 2
+    G1_p4_02f, G2_p4_02f = build_full_choi_qi(R_p4, H_p4_02, [Fraction(10)]*4)
+    p4_02_fin_neg = hermitian_ldlt_inertia(mat_sub(G2_p4_02f, mat_smul(Fraction(-1000000), G1_p4_02f)))[2]
+    assert p4_02_fin_neg == 8
 
     return {
         "suite4_status": "PASS",
@@ -720,7 +745,8 @@ def run_suite_4():
         "p3_nonedge_h02_gam0_kcb": "3/10",
         "p3_nonedge_h02_gam100_lt_minus100": True,
         "p3_dist2_wall_h2_exact": "15/32",
-        "p4_dist3_h_1e_3_neg_inertia": p4_neg,
+        "p4_dist3_h_1e_3_zeno_and_gam10_neg": [p4_neg, p4_fin_neg],
+        "p4_dist2_h02_1e_3_zeno_and_gam10_neg": [p4_02_zeno_neg, p4_02_fin_neg],
     }
 
 
@@ -799,7 +825,8 @@ def build_classical_S_cl(R, w):
         if k == w or R[w][k] != ZERO or R2[w][k] == ZERO:
             continue
         akk = QUARTER * R2[w][k]
-        vec = [-QUARTER * R[w][nbrs[a]] * R[nbrs[a]][k] for a in range(m)]
+        # Exact Gamma_2^cl(e_a, e_k)(w) = -1/2 * R[w][a] * R[a][k] (verified directly on P_3 & F_4)
+        vec = [-HALF * R[w][nbrs[a]] * R[nbrs[a]][k] for a in range(m)]
         for a in range(m):
             if vec[a] == ZERO:
                 continue
@@ -828,8 +855,16 @@ def run_suite_5():
     assert n_ss90_edges == 24 * 6
     assert n_dist3_nonedges == 336  # 24 LL180 + 24 SS180 + 144 SL135 + 144 LS135
 
+    # Explicit 4-root A_SS90 O_slow^ker zero-threshold catastrophe witness:
+    # a=(1,1,1,1) in S, b=(-1,-1,1,1) in S, w=(2,2,0,0) in L => (a,b) in A_SS90, r_{wa}>0, r_{wb}=(R^2)_{wb}=0!
+    ia = roots.index((1, 1, 1, 1))
+    ib = roots.index((-1, -1, 1, 1))
+    iw = roots.index((2, 2, 0, 0))
+    assert A_SS90[ia][ib] == 1 and A_tot[iw][ia] == 1 and A_tot[iw][ib] == 0 and A_tot2[iw][ib] == 0
+
     pen_y = Fraction(463, 50)
     results = {}
+    proj_cache = {}
     for pname, al, be in [("isotropic_1_1", ONE, ONE), ("tricritical_12_25o3", Fraction(12), Fraction(25, 3))]:
         R = [[HALF * (A_LL[i][j] + A_SS60[i][j]) + al * A_LS[i][j] + be * A_SL[i][j]
               for j in range(48)] for i in range(48)]
@@ -854,6 +889,7 @@ def run_suite_5():
 
             G2_bare = proj2(B_bare)
             G2_schur = proj2(S_cl)
+            proj_cache[(pname, sname)] = (G2_bare, G2_schur)
             det_bare = G2_bare[0][0] * G2_bare[1][1] - G2_bare[0][1] * G2_bare[1][0]
             h2_bare = det_bare / (G2_bare[0][0] * pen_y)
             det_schur = G2_schur[0][0] * G2_schur[1][1] - G2_schur[0][1] * G2_schur[1][0]
@@ -867,13 +903,47 @@ def run_suite_5():
             }
 
     assert results["isotropic_1_1_L"]["h_RG_crit2_bare"] == "120300/27317"
+    assert results["isotropic_1_1_L"]["h_RG_crit2_schur"] == "38550/17131"
     assert results["tricritical_12_25o3_L"]["h_RG_crit2_bare"] == "180099000/699593"
     assert results["tricritical_12_25o3_S"]["h_RG_crit2_bare"] == "107881250/658849"
+    assert results["tricritical_12_25o3_L"]["h_RG_crit2_schur"] == "8725669800/63732413"
+    assert results["tricritical_12_25o3_S"]["h_RG_crit2_schur"] == "3500663750/61674841"
+
+    # Exact 4x4 W(F_4)-invariant Cartan Hermitian thresholds (including G2_coh_jump cross-shell blocks!)
+    def build_wf4_4x4(ML, MS, al, be, h_val):
+        c1 = Fraction(6) * (be - HALF)
+        c2 = -Fraction(6) * (al - HALF)
+        p = pen_y * h_val * h_val
+        return [
+            [QI(ML[0][0]), QI(ML[0][1]), Q0, QI(ZERO, c1 * h_val)],
+            [QI(ML[1][0]), QI(ML[1][1] - p), QI(ZERO, c2 * h_val), Q0],
+            [Q0, QI(ZERO, -c2 * h_val), QI(MS[0][0]), QI(MS[0][1])],
+            [QI(ZERO, -c1 * h_val), Q0, QI(MS[1][0]), QI(MS[1][1] - p)],
+        ]
+
+    wf4_4x4_certs = {}
+    for pname, al, be, lo_b, hi_b, lo_s, hi_s in [
+        ("isotropic_1_1", ONE, ONE, Fraction(206, 100), Fraction(207, 100), Fraction(146, 100), Fraction(147, 100)),
+        ("tricritical_12_25o3", Fraction(12), Fraction(25, 3), Fraction(1020, 100), Fraction(1021, 100), Fraction(588, 100), Fraction(589, 100)),
+    ]:
+        ML_b, ML_s = proj_cache[(pname, "L")]
+        MS_b, MS_s = proj_cache[(pname, "S")]
+        assert hermitian_ldlt_inertia(build_wf4_4x4(ML_b, MS_b, al, be, lo_b))[2] == 0
+        assert hermitian_ldlt_inertia(build_wf4_4x4(ML_b, MS_b, al, be, hi_b))[2] > 0
+        assert hermitian_ldlt_inertia(build_wf4_4x4(ML_s, MS_s, al, be, lo_s))[2] == 0
+        assert hermitian_ldlt_inertia(build_wf4_4x4(ML_s, MS_s, al, be, hi_s))[2] > 0
+        wf4_4x4_certs[pname] = {
+            "h_bare_bracket": f"({lo_b}, {hi_b})",
+            "h_schur_bracket": f"({lo_s}, {hi_s})",
+        }
+
     return {
         "suite5_status": "PASS",
         "ss90_dist2_non_edge_pairs": n_ss90_edges,
+        "ss90_oslow_witness_verified": True,
         "dist3_zero_threshold_non_edge_pairs": n_dist3_nonedges,
-        "wf4_thresholds": results,
+        "wf4_2x2_single_shell": results,
+        "wf4_4x4_global_brackets": wf4_4x4_certs,
     }
 
 
